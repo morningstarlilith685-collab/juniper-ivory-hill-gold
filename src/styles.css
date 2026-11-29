@@ -1,0 +1,99 @@
+@import "tailwindcss";
+
+@theme {
+  --color-ink: #0c0812;
+  --color-panel: #16111c;
+  --color-gold: #d4b483;
+  --color-cream: #f6efe2;
+  --color-rose: #a24a56;
+  --font-display: "Cinzel", Palatino, "Palatino Linotype", serif;
+  --font-body: "Cormorant Garamond", Palatino, "Palatino Linotype", serif;
+  --tracking-crest: 0.28em;
+  --tracking-word: 0.14em;
+}
+
+@layer base {
+  html {
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    background: var(--color-ink);
+    color: var(--color-cream);
+  }
+
+  body {
+    margin: 0;
+    min-height: 100svh;
+    background:
+      radial-gradient(120% 55% at 50% -10%, #2a1844 0%, transparent 52%),
+      var(--color-ink);
+    color: var(--color-cream);
+    font-family: var(--font-body);
+    font-size: 1.125rem;
+    line-height: 1.55;
+    overflow-x: clip;
+  }
+
+  h1,
+  h2,
+  h3 {
+    text-wrap: balance;
+  }
+
+  p {
+    text-wrap: pretty;
+  }
+
+  button:not(:disabled),
+  [role="button"]:not(:disabled) {
+    cursor: pointer;
+  }
+
+  button:focus-visible {
+    outline: 2px solid var(--color-gold);
+    outline-offset: 3px;
+  }
+
+  ::selection {
+    background: var(--color-rose);
+    color: var(--color-cream);
+  }
+}
+
+@keyframes rise {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+    filter: blur(4px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+    filter: blur(0);
+  }
+}
+
+.rise > * {
+  animation: rise 520ms ease-out both;
+}
+
+.rise > *:nth-child(1) { animation-delay: 0ms; }
+.rise > *:nth-child(2) { animation-delay: 70ms; }
+.rise > *:nth-child(3) { animation-delay: 140ms; }
+.rise > *:nth-child(4) { animation-delay: 210ms; }
+.rise > *:nth-child(5) { animation-delay: 280ms; }
+.rise > *:nth-child(6) { animation-delay: 350ms; }
+.rise > *:nth-child(7) { animation-delay: 420ms; }
+.rise > *:nth-child(8) { animation-delay: 490ms; }
+.rise > *:nth-child(9) { animation-delay: 560ms; }
+.rise > *:nth-child(10) { animation-delay: 630ms; }
+.rise > *:nth-child(11) { animation-delay: 700ms; }
+.rise > *:nth-child(12) { animation-delay: 770ms; }
+
+@media (prefers-reduced-motion: reduce) {
+  .rise > * {
+    animation: none;
+    opacity: 1;
+    transform: none;
+    filter: none;
+  }
+}

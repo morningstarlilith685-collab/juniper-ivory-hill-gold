@@ -1,0 +1,38 @@
+{
+  "url": "http://127.0.0.1:8081/",
+  "viewports": {
+    "desktop": {
+      "width": 1280,
+      "height": 800,
+      "status": 200,
+      "title": "Veyloryth",
+      "hasCanvas": false,
+      "bodyTextLen": 324,
+      "bodyTextHash": "21c33055d0370b410c0e3c50bec595c99b773b821ab9077577b82fef1e9ec813",
+      "bodyTextPrefix": "VEYLORYTH EIGHTEEN AND OLDER Dark romance. Mystery. Consequence.",
+      "horizontalOverflow": false,
+      "consoleErrors": [],
+      "pageErrors": [],
+      "screenshot": "/workspace/screenshots/app-builder-built.png"
+    },
+    "mobile": {
+      "width": 390,
+      "height": 844,
+      "status": 200,
+      "title": "Veyloryth",
+      "hasCanvas": false,
+      "bodyTextLen": 324,
+      "bodyTextHash": "21c33055d0370b410c0e3c50bec595c99b773b821ab9077577b82fef1e9ec813",
+      "bodyTextPrefix": "VEYLORYTH EIGHTEEN AND OLDER Dark romance. Mystery. Consequence.",
+      "horizontalOverflow": false,
+      "consoleErrors": [],
+      "pageErrors": [],
+      "screenshot": "/workspace/screenshots/app-builder-built-mobile.png"
+    }
+  },
+  "brandWarnings": [],
+  "authWarnings": [],
+  "verdictFile": "/workspace/screenshots/app-builder-built.json",
+  "divergesFromBaseline": false,
+  "baselineReasons": []
+}

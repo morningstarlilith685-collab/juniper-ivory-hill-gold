@@ -1,0 +1,2539 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="theme-color" content="#08090c" />
+    <meta name="description" content="Play Unwritten: The Vanishing Road, a Veyloryth story by A. L. Vantrell." />
+    <title>Veyloryth: Unwritten — The Vanishing Road</title>
+    <style>:root {
+  --black: #050609;
+  --ink: #090a0e;
+  --ink-raised: #111219;
+  --ink-soft: #171821;
+  --paper: #eee9dc;
+  --paper-dim: #b9b4a9;
+  --paper-faint: #817d76;
+  --gold: #d6b56a;
+  --gold-light: #f0d997;
+  --gold-dark: #705528;
+  --wine: #4b1624;
+  --wine-light: #8e364c;
+  --violet: #251e31;
+  --line: rgba(214, 181, 106, 0.28);
+  --line-soft: rgba(238, 233, 220, 0.12);
+  --shadow: 0 32px 90px rgba(0, 0, 0, 0.56);
+  --serif: Georgia, "Times New Roman", Times, serif;
+  --sans: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  --text-scale: 1;
+  font-family: var(--sans);
+  color: var(--paper);
+  background: var(--black);
+  font-synthesis: none;
+  text-rendering: optimizeLegibility;
+}
+
+:root[data-text-size="large"] {
+  --text-scale: 1.12;
+}
+
+:root[data-text-size="largest"] {
+  --text-scale: 1.25;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  min-width: 320px;
+  min-height: 100%;
+  background: var(--black);
+  scroll-behavior: smooth;
+}
+
+body {
+  min-width: 320px;
+  min-height: 100vh;
+  margin: 0;
+  overflow-x: hidden;
+  color: var(--paper);
+  background:
+    radial-gradient(circle at 50% -12%, rgba(73, 55, 87, 0.28), transparent 35rem),
+    radial-gradient(circle at 85% 38%, rgba(72, 19, 34, 0.16), transparent 36rem),
+    linear-gradient(155deg, #07080b 0%, #0a0b10 48%, #050609 100%);
+}
+
+body::before {
+  position: fixed;
+  z-index: 30;
+  inset: 0;
+  pointer-events: none;
+  content: "";
+  opacity: 0.18;
+  background-image:
+    repeating-linear-gradient(0deg, transparent 0 3px, rgba(255, 255, 255, 0.017) 3px 4px),
+    repeating-linear-gradient(90deg, transparent 0 5px, rgba(255, 255, 255, 0.012) 5px 6px);
+  mix-blend-mode: soft-light;
+}
+
+button,
+input,
+select {
+  font: inherit;
+}
+
+button,
+a,
+input,
+select {
+  -webkit-tap-highlight-color: transparent;
+}
+
+button {
+  color: inherit;
+}
+
+button:focus-visible,
+a:focus-visible,
+input:focus-visible,
+select:focus-visible {
+  outline: 2px solid var(--gold-light);
+  outline-offset: 4px;
+}
+
+button:disabled {
+  cursor: not-allowed;
+  opacity: 0.42;
+}
+
+.skip-link {
+  position: fixed;
+  z-index: 100;
+  top: 0.75rem;
+  left: 0.75rem;
+  padding: 0.65rem 0.9rem;
+  color: var(--black);
+  background: var(--gold-light);
+  transform: translateY(-180%);
+}
+
+.skip-link:focus {
+  transform: translateY(0);
+}
+
+.loading-shell,
+.noscript-card {
+  display: grid;
+  min-height: 100vh;
+  place-items: center;
+}
+
+.noscript-card {
+  max-width: 42rem;
+  min-height: auto;
+  margin: 3rem auto;
+  padding: 2rem;
+  border: 1px solid var(--line);
+}
+
+.eyebrow {
+  margin: 0 0 0.85rem;
+  color: var(--gold);
+  font-size: calc(0.7rem * var(--text-scale));
+  font-weight: 750;
+  line-height: 1.2;
+  letter-spacing: 0.21em;
+  text-transform: uppercase;
+}
+
+.threshold-screen {
+  position: relative;
+  display: grid;
+  min-height: 100svh;
+  padding: max(2rem, env(safe-area-inset-top)) clamp(1.25rem, 5vw, 5rem) max(2rem, env(safe-area-inset-bottom));
+  overflow: hidden;
+  place-items: center;
+}
+
+.threshold-screen::before,
+.threshold-screen::after {
+  position: absolute;
+  content: "";
+  pointer-events: none;
+}
+
+.threshold-screen::before {
+  inset: clamp(1rem, 3vw, 2.25rem);
+  border: 1px solid rgba(214, 181, 106, 0.16);
+  box-shadow: inset 0 0 80px rgba(0, 0, 0, 0.72);
+}
+
+.threshold-screen::after {
+  top: 0;
+  left: 50%;
+  width: min(80vw, 48rem);
+  height: 46vh;
+  background: radial-gradient(ellipse at center top, rgba(214, 181, 106, 0.09), transparent 68%);
+  transform: translateX(-50%);
+}
+
+.threshold-copy {
+  position: relative;
+  z-index: 1;
+  width: min(100%, 44rem);
+  margin: auto;
+  text-align: center;
+  animation: threshold-reveal 1.15s cubic-bezier(0.2, 0.75, 0.25, 1) both;
+}
+
+.threshold-copy.narrow {
+  width: min(100%, 36rem);
+}
+
+.collection-mark {
+  margin: 0;
+  color: var(--paper);
+  font-family: var(--serif);
+  font-size: calc(clamp(0.74rem, 1vw, 0.9rem) * var(--text-scale));
+  letter-spacing: 0.48em;
+  text-indent: 0.48em;
+}
+
+.threshold-copy h1 {
+  max-width: 42rem;
+  margin: 0.65rem auto 1.15rem;
+  color: #f4efe4;
+  font-family: var(--serif);
+  font-size: calc(clamp(2.85rem, 8vw, 6.9rem) * var(--text-scale));
+  font-weight: 400;
+  line-height: 0.91;
+  letter-spacing: -0.055em;
+  text-wrap: balance;
+}
+
+.threshold-screen--name h1 {
+  max-width: 30rem;
+  font-size: calc(clamp(2.4rem, 6vw, 4.7rem) * var(--text-scale));
+  line-height: 0.98;
+}
+
+.threshold-line {
+  max-width: 34rem;
+  margin: 0 auto;
+  color: var(--paper-dim);
+  font-family: var(--serif);
+  font-size: calc(clamp(1rem, 2vw, 1.26rem) * var(--text-scale));
+  font-style: italic;
+  line-height: 1.65;
+  text-wrap: balance;
+}
+
+.content-note {
+  max-width: 36rem;
+  margin: 1.25rem auto 0;
+  color: var(--paper-faint);
+  font-size: calc(0.76rem * var(--text-scale));
+  line-height: 1.65;
+}
+
+.key-stage {
+  position: relative;
+  display: grid;
+  width: 12rem;
+  height: 10rem;
+  margin: -1.5rem auto -0.35rem;
+  place-items: center;
+}
+
+.key-stage::before {
+  position: absolute;
+  width: 1px;
+  height: 7rem;
+  content: "";
+  background: linear-gradient(transparent, rgba(214, 181, 106, 0.45), transparent);
+  box-shadow: 0 0 28px 8px rgba(214, 181, 106, 0.06);
+}
+
+.key-stage--small {
+  width: 8rem;
+  height: 7rem;
+  margin-bottom: 0.25rem;
+}
+
+.fractured-key {
+  width: 10.5rem;
+  filter: drop-shadow(0 8px 14px rgba(0, 0, 0, 0.66)) drop-shadow(0 0 18px rgba(214, 181, 106, 0.12));
+  transform: rotate(-8deg);
+  animation: key-breathe 6s ease-in-out infinite;
+}
+
+.fractured-key--compact {
+  width: 5.8rem;
+}
+
+.age-gate,
+.name-form {
+  width: min(100%, 28rem);
+  margin: 2rem auto 0;
+}
+
+.check-row {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.75rem;
+  margin-bottom: 1rem;
+  color: var(--paper-dim);
+  font-size: calc(0.84rem * var(--text-scale));
+  cursor: pointer;
+}
+
+.check-row input,
+.setting-row input[type="checkbox"] {
+  width: 1.15rem;
+  height: 1.15rem;
+  accent-color: var(--gold);
+}
+
+.primary-action,
+.secondary-action,
+.danger-action {
+  display: inline-flex;
+  min-height: 3.4rem;
+  align-items: center;
+  justify-content: center;
+  gap: 1rem;
+  border: 1px solid transparent;
+  border-radius: 0;
+  font-size: calc(0.75rem * var(--text-scale));
+  font-weight: 760;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  cursor: pointer;
+  transition: transform 180ms ease, border-color 180ms ease, background 180ms ease, color 180ms ease;
+}
+
+.primary-action {
+  width: 100%;
+  padding: 0.9rem 1.3rem;
+  color: #0b0a08;
+  background: linear-gradient(135deg, var(--gold-light), var(--gold) 48%, #ad8541);
+  box-shadow: 0 12px 40px rgba(185, 143, 65, 0.13);
+}
+
+.primary-action:not(:disabled):hover {
+  transform: translateY(-2px);
+}
+
+.secondary-action,
+.danger-action {
+  padding: 0.9rem 1.2rem;
+  color: var(--paper);
+  border-color: var(--line);
+  background: rgba(255, 255, 255, 0.025);
+}
+
+.secondary-action:hover {
+  border-color: var(--gold);
+  background: rgba(214, 181, 106, 0.06);
+}
+
+.danger-action {
+  color: #e2a2ad;
+  border-color: rgba(142, 54, 76, 0.46);
+}
+
+.danger-action:hover {
+  color: #ffd9df;
+  background: rgba(142, 54, 76, 0.13);
+}
+
+.quiet-actions {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 0.4rem 1.2rem;
+  margin-top: 1rem;
+}
+
+.text-action {
+  padding: 0.4rem 0;
+  color: var(--paper-faint);
+  border: 0;
+  border-bottom: 1px solid transparent;
+  background: none;
+  font-size: calc(0.72rem * var(--text-scale));
+  cursor: pointer;
+}
+
+.text-action:hover {
+  color: var(--gold-light);
+  border-color: var(--gold-dark);
+}
+
+.byline {
+  margin: 2rem 0 0;
+  color: var(--paper-faint);
+  font-family: var(--serif);
+  font-size: calc(0.76rem * var(--text-scale));
+  letter-spacing: 0.08em;
+}
+
+.name-form {
+  text-align: left;
+}
+
+.name-form label {
+  display: block;
+  margin: 0 0 0.6rem;
+  color: var(--paper-dim);
+  font-size: calc(0.72rem * var(--text-scale));
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+
+.name-form input {
+  width: 100%;
+  min-height: 3.4rem;
+  padding: 0.75rem 0.1rem;
+  color: var(--paper);
+  border: 0;
+  border-bottom: 1px solid var(--line);
+  border-radius: 0;
+  background: transparent;
+  font-family: var(--serif);
+  font-size: calc(1.3rem * var(--text-scale));
+}
+
+.name-form input::placeholder {
+  color: #67645f;
+  font-family: var(--sans);
+  font-size: calc(0.82rem * var(--text-scale));
+}
+
+.field-note {
+  margin: 0.55rem 0 1rem;
+  color: var(--paper-faint);
+  font-size: calc(0.7rem * var(--text-scale));
+}
+
+.story-screen,
+.ending-screen {
+  min-height: 100svh;
+  background:
+    radial-gradient(circle at 86% 18%, rgba(76, 31, 48, 0.13), transparent 24rem),
+    radial-gradient(circle at 8% 64%, rgba(53, 44, 70, 0.12), transparent 34rem);
+}
+
+.story-header {
+  position: relative;
+  z-index: 8;
+  display: flex;
+  width: 100%;
+  max-width: 92rem;
+  min-height: 5.7rem;
+  align-items: center;
+  justify-content: space-between;
+  margin: 0 auto;
+  padding: max(0.85rem, env(safe-area-inset-top)) clamp(1rem, 4vw, 4rem) 0.7rem;
+  border-bottom: 1px solid var(--line-soft);
+}
+
+.brand-lockup {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  color: var(--paper);
+  text-decoration: none;
+}
+
+.brand-lockup .fractured-key {
+  width: 3.2rem;
+  margin: -0.85rem -0.45rem -0.85rem -0.5rem;
+  animation: none;
+}
+
+.brand-lockup span {
+  display: grid;
+  gap: 0.12rem;
+}
+
+.brand-lockup strong {
+  font-family: var(--serif);
+  font-size: 0.82rem;
+  font-weight: 500;
+  letter-spacing: 0.16em;
+}
+
+.brand-lockup small {
+  color: var(--gold);
+  font-size: 0.55rem;
+  letter-spacing: 0.25em;
+}
+
+.story-tools {
+  display: flex;
+  align-items: center;
+  gap: 0.65rem;
+}
+
+.progress-label {
+  margin-right: 0.35rem;
+  color: var(--paper-faint);
+  font-size: calc(0.66rem * var(--text-scale));
+  font-weight: 700;
+  letter-spacing: 0.16em;
+}
+
+.icon-action,
+.close-action {
+  display: inline-grid;
+  width: 2.4rem;
+  height: 2.4rem;
+  border: 1px solid var(--line-soft);
+  border-radius: 50%;
+  color: var(--paper-dim);
+  background: rgba(255, 255, 255, 0.015);
+  cursor: pointer;
+  place-items: center;
+}
+
+.icon-action:hover,
+.close-action:hover {
+  color: var(--gold-light);
+  border-color: var(--line);
+}
+
+.chapter-progress {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  width: min(100%, 92rem);
+  height: 1px;
+  margin: 0 auto;
+  gap: 0.25rem;
+}
+
+.chapter-progress i {
+  display: block;
+  background: rgba(238, 233, 220, 0.06);
+}
+
+.chapter-progress i.is-lit {
+  background: linear-gradient(90deg, var(--gold-dark), var(--gold));
+  box-shadow: 0 0 10px rgba(214, 181, 106, 0.15);
+}
+
+.story-layout {
+  width: min(100%, 74rem);
+  margin: 0 auto;
+  padding: clamp(2.5rem, 7vw, 6rem) clamp(1.15rem, 5vw, 5rem) 5rem;
+}
+
+.story-copy {
+  width: min(100%, 54rem);
+  margin: 0 auto;
+}
+
+.chapter-heading {
+  max-width: 43rem;
+  margin-bottom: 2rem;
+}
+
+.chapter-heading h1,
+.ending-layout h1 {
+  margin: 0;
+  color: #f4efe4;
+  font-family: var(--serif);
+  font-size: calc(clamp(2.5rem, 6vw, 5.4rem) * var(--text-scale));
+  font-weight: 400;
+  line-height: 0.98;
+  letter-spacing: -0.045em;
+  text-wrap: balance;
+}
+
+.echo-notice {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  align-items: start;
+  gap: 0.9rem;
+  margin: 0 0 1.5rem;
+  padding: 0.85rem 1rem;
+  border-left: 1px solid var(--gold-dark);
+  color: var(--paper-faint);
+  background: linear-gradient(90deg, rgba(214, 181, 106, 0.045), transparent);
+}
+
+.echo-notice span {
+  padding-top: 0.16rem;
+  color: var(--gold-dark);
+  font-size: calc(0.58rem * var(--text-scale));
+  font-weight: 800;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+}
+
+.echo-notice p {
+  margin: 0;
+  font-family: var(--serif);
+  font-size: calc(0.93rem * var(--text-scale));
+  font-style: italic;
+  line-height: 1.45;
+}
+
+.scene-art {
+  position: relative;
+  width: 100%;
+  height: clamp(17rem, 45vw, 28rem);
+  margin: 1.5rem 0 clamp(2.3rem, 6vw, 4.5rem);
+  overflow: hidden;
+  border: 1px solid rgba(214, 181, 106, 0.16);
+  background: #08090c;
+  box-shadow: var(--shadow), inset 0 0 80px rgba(0, 0, 0, 0.8);
+  isolation: isolate;
+}
+
+.scene-art::after {
+  position: absolute;
+  z-index: 8;
+  inset: 0;
+  content: "";
+  border: 0.65rem solid rgba(0, 0, 0, 0.14);
+  box-shadow: inset 0 0 55px rgba(0, 0, 0, 0.82);
+  pointer-events: none;
+}
+
+.scene-art--gallery {
+  background:
+    radial-gradient(ellipse at 50% 38%, rgba(174, 157, 126, 0.08), transparent 28%),
+    linear-gradient(90deg, rgba(44, 38, 47, 0.14) 1px, transparent 1px) 0 0 / 24% 100%,
+    linear-gradient(#14141a, #08090d 72%);
+}
+
+.gallery-frame {
+  position: absolute;
+  top: 11%;
+  left: 50%;
+  width: 40%;
+  height: 56%;
+  border: clamp(0.55rem, 1.5vw, 0.95rem) ridge #806c42;
+  background: linear-gradient(145deg, #090a0d, #0c0c10 54%, #030405);
+  box-shadow: 0 10px 35px rgba(0, 0, 0, 0.7), inset 0 0 50px #000;
+  transform: translateX(-50%);
+}
+
+.gallery-frame i {
+  position: absolute;
+  top: 20%;
+  left: 50%;
+  width: 24%;
+  height: 61%;
+  opacity: 0.48;
+  background: linear-gradient(90deg, transparent, rgba(230, 225, 210, 0.1), transparent);
+  filter: blur(12px);
+  transform: translateX(-50%);
+}
+
+.gallery-phone {
+  position: absolute;
+  z-index: 3;
+  bottom: 10%;
+  left: 42%;
+  width: 2rem;
+  height: 3.6rem;
+  border: 2px solid #34333a;
+  border-radius: 0.28rem;
+  background: radial-gradient(circle at 50% 35%, #dad7ca, #596576 12%, #161923 45%, #050609 72%);
+  box-shadow: 0 0 24px rgba(139, 158, 178, 0.28);
+  transform: rotate(-13deg);
+  animation: phone-glow 2.8s ease-in-out infinite;
+}
+
+.gallery-shadow {
+  position: absolute;
+  right: 13%;
+  bottom: -12%;
+  width: 22%;
+  height: 60%;
+  border-radius: 50% 50% 0 0;
+  opacity: 0.34;
+  background: radial-gradient(ellipse at top, #1c1b22, #030405 70%);
+  filter: blur(4px);
+  transform: skewX(-8deg);
+}
+
+.scene-art--silas {
+  background:
+    radial-gradient(circle at 69% 34%, rgba(101, 84, 112, 0.15), transparent 27%),
+    linear-gradient(160deg, #14131a, #08090c 62%);
+}
+
+.silas-figure {
+  position: absolute;
+  z-index: 4;
+  bottom: -8%;
+  left: 15%;
+  width: 18%;
+  height: 76%;
+  border-radius: 48% 52% 0 0;
+  background:
+    radial-gradient(circle at 52% 14%, #39323c 0 8%, #17151a 9% 17%, transparent 18%),
+    linear-gradient(100deg, transparent 0 16%, #0c0c10 17% 68%, transparent 69%);
+  filter: drop-shadow(18px 0 22px rgba(0, 0, 0, 0.8));
+}
+
+.painted-road,
+.door-road,
+.road-horizon {
+  position: absolute;
+  background: linear-gradient(180deg, #2c2a34 0 5%, #14151a 30%, #06070a 100%);
+  clip-path: polygon(46% 0, 54% 0, 100% 100%, 0 100%);
+}
+
+.painted-road {
+  top: 16%;
+  right: 10%;
+  width: 58%;
+  height: 78%;
+  border: 0.55rem solid #3e3426;
+  box-shadow: 0 10px 50px #000;
+}
+
+.painted-figures {
+  position: absolute;
+  z-index: 5;
+  top: 35%;
+  right: 29%;
+  display: flex;
+  align-items: end;
+  gap: 0.45rem;
+}
+
+.painted-figures i,
+.road-frame i {
+  display: block;
+  width: 0.42rem;
+  height: 1.5rem;
+  border-radius: 48% 48% 0 0;
+  opacity: 0.72;
+  background: #09090c;
+}
+
+.painted-figures i:nth-child(2),
+.road-frame i:nth-child(2) {
+  height: 1.2rem;
+}
+
+.painted-figures i:nth-child(3),
+.road-frame i:nth-child(3) {
+  height: 1.75rem;
+}
+
+.painted-figures i:nth-child(4),
+.road-frame i:nth-child(4) {
+  height: 1.35rem;
+}
+
+.scene-art--door {
+  background:
+    linear-gradient(90deg, rgba(34, 29, 38, 0.72) 0 24%, transparent 25% 75%, rgba(34, 29, 38, 0.72) 76%),
+    #08090b;
+}
+
+.door-frame {
+  position: absolute;
+  z-index: 3;
+  top: 5%;
+  bottom: 0;
+  left: 27%;
+  width: 46%;
+  border: 0.75rem solid #231f23;
+  border-bottom: 0;
+  box-shadow: 0 0 0 1px #554528, 0 0 55px rgba(0, 0, 0, 0.9);
+}
+
+.door-road {
+  z-index: 2;
+  inset: 6% 28% 0;
+  clip-path: polygon(43% 10%, 57% 10%, 98% 100%, 2% 100%);
+  background:
+    linear-gradient(180deg, rgba(66, 71, 79, 0.44), transparent 34%),
+    linear-gradient(180deg, #191b22, #08090c);
+}
+
+.door-rain {
+  position: absolute;
+  z-index: 4;
+  inset: 6% 28% 0;
+  opacity: 0.24;
+  background: repeating-linear-gradient(103deg, transparent 0 15px, rgba(214, 222, 228, 0.22) 16px, transparent 17px 32px);
+  animation: rain-fall 1.2s linear infinite;
+}
+
+.door-figure {
+  position: absolute;
+  z-index: 5;
+  bottom: 14%;
+  left: 49%;
+  width: 2.1rem;
+  height: 6.8rem;
+  border-radius: 46% 46% 0 0;
+  background: linear-gradient(#17171d 0 22%, #090a0c 23%);
+  box-shadow: 0 12px 18px #000;
+  transform: translateX(-50%);
+}
+
+.scene-art--road {
+  background:
+    radial-gradient(ellipse at 50% 20%, rgba(93, 95, 110, 0.16), transparent 22%),
+    linear-gradient(#13151b 0 37%, #08090b 38%);
+}
+
+.road-horizon {
+  inset: 31% 0 0;
+  clip-path: polygon(47% 0, 53% 0, 86% 100%, 14% 100%);
+  background: linear-gradient(180deg, #24252b, #050609 74%);
+}
+
+.road-line {
+  position: absolute;
+  z-index: 4;
+  bottom: -8%;
+  width: 1px;
+  height: 73%;
+  background: linear-gradient(transparent, rgba(238, 233, 220, 0.4));
+  transform-origin: top;
+}
+
+.road-line--left {
+  left: 49%;
+  transform: rotate(18deg);
+}
+
+.road-line--right {
+  right: 49%;
+  transform: rotate(-18deg);
+}
+
+.road-frame {
+  position: absolute;
+  z-index: 5;
+  top: 15%;
+  left: 50%;
+  display: flex;
+  width: 17%;
+  height: 23%;
+  align-items: end;
+  justify-content: center;
+  gap: 0.28rem;
+  border: 0.4rem ridge #6e5d38;
+  background: #07080a;
+  box-shadow: 0 8px 28px #000;
+  transform: translateX(-50%);
+}
+
+.prose {
+  max-width: 43rem;
+  margin: 0 auto;
+}
+
+.prose p {
+  margin: 0 0 1.35em;
+  color: var(--paper-dim);
+  font-family: var(--serif);
+  font-size: calc(clamp(1.05rem, 2vw, 1.23rem) * var(--text-scale));
+  line-height: 1.82;
+}
+
+.prose p:first-child::first-letter {
+  float: left;
+  margin: 0.08em 0.13em 0 0;
+  color: var(--gold-light);
+  font-size: 3.5em;
+  line-height: 0.76;
+}
+
+.prose .dynamic-copy {
+  margin: 2rem 0;
+  padding-left: 1.1rem;
+  border-left: 1px solid var(--line);
+  color: #d6cfbf;
+  font-style: italic;
+}
+
+.autonomy-note {
+  display: flex;
+  max-width: 43rem;
+  align-items: flex-start;
+  gap: 0.8rem;
+  margin: 2.5rem auto;
+  padding: 1.15rem 1.25rem;
+  border: 1px solid rgba(214, 181, 106, 0.14);
+  color: var(--paper-dim);
+  background: rgba(214, 181, 106, 0.025);
+}
+
+.autonomy-note span {
+  color: var(--gold);
+}
+
+.autonomy-note p {
+  margin: 0;
+  font-size: calc(0.78rem * var(--text-scale));
+  line-height: 1.65;
+}
+
+.decision {
+  max-width: 46rem;
+  margin: clamp(3rem, 8vw, 6rem) auto 0;
+  padding-top: 2rem;
+  border-top: 1px solid var(--line-soft);
+}
+
+.decision-prompt {
+  max-width: 39rem;
+  margin: 0 0 1.5rem;
+  color: #e3ddcf;
+  font-family: var(--serif);
+  font-size: calc(clamp(1.2rem, 2.5vw, 1.65rem) * var(--text-scale));
+  line-height: 1.45;
+  text-wrap: balance;
+}
+
+.addressed-name {
+  color: var(--gold-light);
+  font-style: italic;
+}
+
+.choice-list {
+  display: grid;
+  gap: 0.7rem;
+}
+
+.choice-card {
+  display: grid;
+  width: 100%;
+  min-height: 5.8rem;
+  grid-template-columns: 2.4rem 1fr auto;
+  align-items: center;
+  gap: 1rem;
+  padding: 1rem 1.2rem;
+  border: 1px solid var(--line-soft);
+  color: var(--paper);
+  background: linear-gradient(100deg, rgba(255, 255, 255, 0.025), rgba(255, 255, 255, 0.008));
+  text-align: left;
+  cursor: pointer;
+  transition: border-color 180ms ease, background 180ms ease, transform 180ms ease;
+}
+
+.choice-card:hover {
+  border-color: rgba(214, 181, 106, 0.5);
+  background: linear-gradient(100deg, rgba(214, 181, 106, 0.075), rgba(255, 255, 255, 0.01));
+  transform: translateX(4px);
+}
+
+.choice-number {
+  color: var(--gold-dark);
+  font-size: calc(0.66rem * var(--text-scale));
+  font-weight: 800;
+  letter-spacing: 0.12em;
+}
+
+.choice-copy {
+  display: grid;
+  gap: 0.3rem;
+}
+
+.choice-copy strong {
+  font-family: var(--serif);
+  font-size: calc(1.08rem * var(--text-scale));
+  font-weight: 500;
+}
+
+.choice-copy small {
+  color: var(--paper-faint);
+  font-size: calc(0.72rem * var(--text-scale));
+  line-height: 1.4;
+}
+
+.choice-arrow {
+  color: var(--gold-dark);
+  font-size: 1rem;
+}
+
+.site-footer {
+  display: flex;
+  width: min(100% - 2rem, 92rem);
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  margin: 0 auto;
+  padding: 1.4rem 0 max(1.4rem, env(safe-area-inset-bottom));
+  border-top: 1px solid var(--line-soft);
+  color: var(--paper-faint);
+  font-size: calc(0.62rem * var(--text-scale));
+  letter-spacing: 0.06em;
+}
+
+.site-footer p {
+  margin: 0;
+}
+
+.ending-layout {
+  width: min(100% - 2.2rem, 52rem);
+  margin: 0 auto;
+  padding: clamp(3.5rem, 8vw, 7rem) 0 5rem;
+  text-align: center;
+}
+
+.ending-seal {
+  display: inline-block;
+  margin: 0 0 1.2rem;
+  padding: 0.45rem 0.8rem;
+  color: var(--gold);
+  border: 1px solid var(--line);
+  font-size: calc(0.6rem * var(--text-scale));
+  font-weight: 800;
+  letter-spacing: 0.2em;
+}
+
+.ending-art {
+  position: relative;
+  width: min(100%, 32rem);
+  height: 17rem;
+  margin: 2rem auto 3rem;
+  overflow: hidden;
+  background:
+    radial-gradient(circle at 50% 48%, rgba(214, 181, 106, 0.12), transparent 27%),
+    radial-gradient(circle at center, #191921, #08090c 68%);
+}
+
+.ending-frame {
+  position: absolute;
+  inset: 10% 25%;
+  border: 0.7rem ridge #78653d;
+  box-shadow: 0 12px 45px #000, inset 0 0 50px #000;
+}
+
+.ending-crack {
+  position: absolute;
+  z-index: 4;
+  top: 12%;
+  left: 50%;
+  width: 2px;
+  height: 75%;
+  background: var(--gold-light);
+  box-shadow: 0 0 12px rgba(214, 181, 106, 0.6);
+  clip-path: polygon(0 0, 100% 0, 55% 20%, 100% 35%, 45% 56%, 95% 72%, 30% 100%, 0 100%, 45% 70%, 0 53%, 50% 34%, 0 19%);
+  transform: rotate(7deg);
+}
+
+.ending-figure {
+  position: absolute;
+  z-index: 3;
+  bottom: 12%;
+  width: 1.45rem;
+  height: 5rem;
+  border-radius: 48% 48% 0 0;
+  background: #08090c;
+}
+
+.ending-figure--one {
+  left: 45%;
+}
+
+.ending-figure--two {
+  left: 52%;
+}
+
+.ending-art--stranger .ending-figure--two,
+.ending-art--taken .ending-figure--one {
+  opacity: 0.18;
+  filter: blur(3px);
+}
+
+.ending-art--fifthFigure .ending-frame {
+  box-shadow: 0 0 44px rgba(120, 92, 139, 0.23), inset 0 0 50px #000;
+}
+
+.prose--ending {
+  text-align: left;
+}
+
+.ending-layout blockquote {
+  position: relative;
+  max-width: 42rem;
+  margin: 3.5rem auto;
+  padding: 2rem 0;
+  color: #efe7d6;
+  border-top: 1px solid var(--line);
+  border-bottom: 1px solid var(--line);
+  font-family: var(--serif);
+  font-size: calc(clamp(1.25rem, 3vw, 1.8rem) * var(--text-scale));
+  font-style: italic;
+  line-height: 1.5;
+}
+
+.pattern-card {
+  max-width: 43rem;
+  margin: 4rem auto 0;
+  padding: clamp(1.6rem, 5vw, 2.8rem);
+  border: 1px solid var(--line);
+  background:
+    radial-gradient(circle at 50% 0, rgba(214, 181, 106, 0.08), transparent 60%),
+    rgba(255, 255, 255, 0.018);
+}
+
+.pattern-card h2 {
+  margin: 0 0 0.9rem;
+  color: var(--paper);
+  font-family: var(--serif);
+  font-size: calc(clamp(1.5rem, 4vw, 2.4rem) * var(--text-scale));
+  font-weight: 400;
+  line-height: 1.15;
+}
+
+.pattern-card > p:not(.eyebrow) {
+  margin: 0 auto;
+  color: var(--paper-dim);
+  font-family: var(--serif);
+  font-size: calc(1rem * var(--text-scale));
+  line-height: 1.65;
+}
+
+.pattern-card .pattern-caveat {
+  margin-top: 1.2rem;
+  padding-top: 1.2rem;
+  border-top: 1px solid var(--line-soft);
+  color: var(--paper-faint);
+  font-family: var(--sans);
+  font-size: calc(0.68rem * var(--text-scale));
+  line-height: 1.5;
+}
+
+.ending-actions {
+  display: grid;
+  max-width: 31rem;
+  margin: 2rem auto 0;
+  gap: 0.75rem;
+}
+
+.ending-count {
+  margin: 1rem 0 0;
+  color: var(--paper-faint);
+  font-size: calc(0.68rem * var(--text-scale));
+}
+
+.modal {
+  width: min(calc(100% - 2rem), 37rem);
+  max-height: min(84vh, 48rem);
+  padding: 0;
+  overflow: auto;
+  border: 1px solid rgba(214, 181, 106, 0.32);
+  color: var(--paper);
+  background: #101117;
+  box-shadow: 0 30px 100px #000;
+}
+
+.modal::backdrop {
+  background: rgba(2, 2, 4, 0.82);
+  backdrop-filter: blur(7px);
+}
+
+.modal-card {
+  margin: 0;
+  padding: clamp(1.25rem, 5vw, 2.2rem);
+  color: inherit;
+}
+
+.modal-heading {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 1rem;
+  margin-bottom: 1.5rem;
+  padding-bottom: 1.1rem;
+  border-bottom: 1px solid var(--line-soft);
+}
+
+.modal-heading h2 {
+  margin: 0;
+  font-family: var(--serif);
+  font-size: calc(1.75rem * var(--text-scale));
+  font-weight: 400;
+}
+
+.close-action {
+  flex: 0 0 auto;
+  font-size: 1.35rem;
+}
+
+.setting-row {
+  display: flex;
+  min-height: 4.5rem;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1.2rem;
+  padding: 0.8rem 0;
+  border-bottom: 1px solid var(--line-soft);
+}
+
+.setting-row span {
+  display: grid;
+  gap: 0.25rem;
+}
+
+.setting-row strong {
+  font-size: calc(0.82rem * var(--text-scale));
+}
+
+.setting-row small {
+  color: var(--paper-faint);
+  font-size: calc(0.67rem * var(--text-scale));
+  line-height: 1.4;
+}
+
+.setting-row select {
+  min-height: 2.5rem;
+  padding: 0 0.55rem;
+  color: var(--paper);
+  border: 1px solid var(--line-soft);
+  background: var(--ink-raised);
+}
+
+.modal-footnote,
+.memory-explainer,
+.empty-memory,
+.echo-whisper {
+  color: var(--paper-faint);
+  font-size: calc(0.72rem * var(--text-scale));
+  line-height: 1.65;
+}
+
+.modal-footnote {
+  margin: 1.2rem 0 0;
+}
+
+.memory-explainer {
+  margin: 0 0 1.4rem;
+}
+
+.memory-list {
+  display: grid;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  gap: 0;
+}
+
+.memory-list li {
+  display: grid;
+  gap: 0.28rem;
+  padding: 0.9rem 0;
+  border-bottom: 1px solid var(--line-soft);
+}
+
+.memory-list span {
+  color: var(--gold-dark);
+  font-size: calc(0.59rem * var(--text-scale));
+  font-weight: 800;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+}
+
+.memory-list strong {
+  font-family: var(--serif);
+  font-size: calc(1rem * var(--text-scale));
+  font-weight: 400;
+}
+
+.echo-whisper {
+  margin: 1.3rem 0 0;
+  padding: 1rem;
+  border-left: 1px solid var(--gold-dark);
+  background: rgba(214, 181, 106, 0.025);
+}
+
+.echo-whisper strong {
+  color: var(--gold-light);
+}
+
+.memory-actions {
+  display: grid;
+  margin-top: 1.5rem;
+  gap: 0.7rem;
+}
+
+@keyframes threshold-reveal {
+  from {
+    opacity: 0;
+    transform: translateY(12px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes key-breathe {
+  0%,
+  100% {
+    filter: drop-shadow(0 8px 14px rgba(0, 0, 0, 0.66)) drop-shadow(0 0 14px rgba(214, 181, 106, 0.08));
+    transform: rotate(-8deg) translateY(0);
+  }
+  50% {
+    filter: drop-shadow(0 8px 14px rgba(0, 0, 0, 0.66)) drop-shadow(0 0 24px rgba(214, 181, 106, 0.18));
+    transform: rotate(-6deg) translateY(-5px);
+  }
+}
+
+@keyframes phone-glow {
+  0%,
+  100% {
+    box-shadow: 0 0 16px rgba(139, 158, 178, 0.17);
+  }
+  50% {
+    box-shadow: 0 0 30px rgba(139, 158, 178, 0.36);
+  }
+}
+
+@keyframes rain-fall {
+  from {
+    background-position: 0 -30px;
+  }
+  to {
+    background-position: 0 30px;
+  }
+}
+
+@media (max-width: 640px) {
+  .threshold-screen::before {
+    inset: 0.6rem;
+  }
+
+  .threshold-copy h1 {
+    font-size: calc(clamp(2.7rem, 15vw, 4.5rem) * var(--text-scale));
+  }
+
+  .threshold-screen--name h1 {
+    font-size: calc(clamp(2.3rem, 12vw, 3.6rem) * var(--text-scale));
+  }
+
+  .story-header {
+    min-height: 4.7rem;
+    padding-inline: 0.85rem;
+  }
+
+  .brand-lockup strong {
+    font-size: 0.7rem;
+  }
+
+  .brand-lockup small {
+    font-size: 0.48rem;
+  }
+
+  .story-tools {
+    gap: 0.38rem;
+  }
+
+  .icon-action {
+    width: 2.15rem;
+    height: 2.15rem;
+  }
+
+  .progress-label {
+    display: none;
+  }
+
+  .story-layout {
+    padding-top: 2.8rem;
+  }
+
+  .scene-art {
+    margin-inline: -0.4rem;
+    width: calc(100% + 0.8rem);
+    height: 18rem;
+  }
+
+  .echo-notice {
+    grid-template-columns: 1fr;
+    gap: 0.35rem;
+  }
+
+  .choice-card {
+    grid-template-columns: 1.5rem 1fr auto;
+    gap: 0.7rem;
+    padding: 0.9rem;
+  }
+
+  .site-footer {
+    display: grid;
+    justify-content: start;
+  }
+
+  .setting-row {
+    align-items: flex-start;
+  }
+}
+
+@media (min-width: 900px) {
+  .story-copy {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(18rem, 0.68fr);
+    column-gap: clamp(2.5rem, 6vw, 5.5rem);
+  }
+
+  .chapter-heading,
+  .echo-notice,
+  .scene-art,
+  .autonomy-note {
+    grid-column: 1 / -1;
+  }
+
+  .story-copy > .prose {
+    grid-column: 1;
+    margin: 0;
+  }
+
+  .story-copy > .decision {
+    position: sticky;
+    top: 2rem;
+    grid-column: 2;
+    grid-row: 4 / span 2;
+    align-self: start;
+    margin-top: 0;
+    padding-top: 0;
+    border-top: 0;
+  }
+
+  .story-copy > .autonomy-note + .decision {
+    grid-row: 5;
+  }
+
+  .scene-art {
+    height: 30rem;
+  }
+}
+
+:root[data-contrast="high"] {
+  --paper: #fffdf6;
+  --paper-dim: #e6e1d6;
+  --paper-faint: #c1bcb2;
+  --gold: #f4cc70;
+  --gold-light: #ffe7a1;
+  --line: rgba(255, 222, 137, 0.62);
+  --line-soft: rgba(255, 255, 255, 0.25);
+}
+
+:root[data-contrast="high"] .choice-card,
+:root[data-contrast="high"] .modal,
+:root[data-contrast="high"] .pattern-card {
+  border-width: 2px;
+}
+
+:root[data-motion="reduced"] *,
+:root[data-motion="reduced"] *::before,
+:root[data-motion="reduced"] *::after {
+  scroll-behavior: auto !important;
+  animation-duration: 0.001ms !important;
+  animation-iteration-count: 1 !important;
+  transition-duration: 0.001ms !important;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    scroll-behavior: auto !important;
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+  }
+}
+</style>
+  </head>
+  <body>
+    <a class="skip-link" href="#story-main">Skip to the story</a>
+    <div id="app"><main id="story-main" class="loading-shell" aria-busy="true"><p class="eyebrow">Veyloryth is opening</p></main></div>
+    <noscript><div class="noscript-card">Veyloryth needs JavaScript to remember your choices.</div></noscript>
+    <script type="module">const STORY_META = Object.freeze({
+  id: "unwritten-vanishing-road-pilot",
+  collection: "UNWRITTEN",
+  title: "The Vanishing Road",
+  author: "A. L. Vantrell",
+  tagline: "Some stories are written to be remembered. Others are written to remove you.",
+  contentNote: "Mature psychological horror, disappearance, emotional peril, and unsettling imagery. No graphic sexual content."
+});
+
+const ECHO_KEYS = Object.freeze(["devotion", "truth", "mercy", "hunger", "survival"]);
+
+const ECHO_LABELS = Object.freeze({
+  devotion: "Devotion",
+  truth: "Truth",
+  mercy: "Mercy",
+  hunger: "Hunger",
+  survival: "Self-preservation"
+});
+
+const STORY_NODES = Object.freeze({
+  gallery: {
+    id: "gallery",
+    number: "I",
+    title: "The Empty Portrait",
+    scene: "gallery",
+    paragraphs: [
+      "At 2:17 a.m., the Vesper Gallery sends you a photograph no one remembers taking. Curator Elian Vale stands beside a black canvas, one hand lifted as if warning the photographer to stay back.",
+      "By the time you arrive, Elian is gone. His coffee still breathes steam. His coat holds the shape of his shoulders. The carpet is pressed where his shoes had been—but the photograph on your phone has changed. Now it shows only the space beside the canvas.",
+      "The brass title beneath the frame reads THE VANISHING ROAD. The painting contains no road. Only a pale interruption where part of the world has been removed."
+    ],
+    prompt: "The gallery phone begins to ring from inside Elian’s abandoned coat.",
+    choices: [
+      {
+        id: "answer-phone",
+        label: "Answer the phone",
+        detail: "Someone may still be waiting on the other end.",
+        effects: { devotion: 1, truth: 1 },
+        character: { silasTrust: 1 },
+        clues: ["last-warning"],
+        consequence: "A man whispers, “Do not let the road learn your name.” Then the line goes dead.",
+        next: "silas"
+      },
+      {
+        id: "study-frame",
+        label: "Study the absence",
+        detail: "Look for what the painting failed to erase.",
+        effects: { hunger: 1, truth: 1 },
+        clues: ["negative-space"],
+        consequence: "Under the wet varnish, you find the outline of five figures. Four face away. The fifth is watching you.",
+        next: "silas"
+      },
+      {
+        id: "open-archive",
+        label: "Follow the wet footprints",
+        detail: "They lead toward a door Elian kept locked.",
+        effects: { hunger: 2, survival: -1 },
+        clues: ["fractured-key"],
+        consequence: "The prints end beneath the archive door. In its lock waits a fractured black key, still warm from another hand.",
+        next: "silas"
+      }
+    ]
+  },
+  silas: {
+    id: "silas",
+    number: "II",
+    title: "The Man Who Remembers",
+    scene: "silas",
+    paragraphs: [
+      "Silas Orr enters without knocking. Rain shines on his dark coat, though the street outside is dry. He does not ask where Elian went. He looks at the empty space beside the canvas and says, “It has begun again.”",
+      "Three years ago, his partner Adrian disappeared. The police found Adrian’s wallet, shoes, unfinished breakfast, and a bed still warm on one side. They found no missing-person report—because by morning, no one but Silas remembered Adrian had ever existed.",
+      "Behind you, paint moves across the black canvas. A road grows beneath a moonless sky. Four distant figures walk away. One wears Elian’s coat. Another casts your shadow."
+    ],
+    prompt: "Silas asks exactly what you touched before he arrived.",
+    choices: [
+      {
+        id: "tell-silas",
+        label: "Tell him everything",
+        detail: "Give him the truth before the painting can alter it.",
+        effects: { truth: 2, devotion: 1 },
+        character: { silasTrust: 2 },
+        clues: ["adrians-name"],
+        consequence: "Silas believes you. That frightens him more than disbelief would have.",
+        next: "door"
+      },
+      {
+        id: "shield-silas",
+        label: "Move between him and the canvas",
+        detail: "Protection first. Explanations later.",
+        effects: { mercy: 2, survival: 1 },
+        character: { silasTrust: 1, silasResolve: -1 },
+        consequence: "Silas lets you shield him for one heartbeat. Then he steps beside you, not behind you.",
+        next: "door"
+      },
+      {
+        id: "test-frame",
+        label: "Ask him to touch the frame",
+        detail: "His memory of Adrian may provoke a response.",
+        effects: { hunger: 2, mercy: -1 },
+        character: { silasTrust: -2, silasResolve: 1 },
+        clues: ["frame-whisper"],
+        consequence: "He touches it because Adrian may be inside—not because you asked. The frame whispers your name in Elian’s voice.",
+        next: "door"
+      }
+    ]
+  },
+  door: {
+    id: "door",
+    number: "III",
+    title: "A Door Behaves Like a Wound",
+    scene: "door",
+    autonomy: "Silas makes his own decision. You may influence him, but you do not control him.",
+    paragraphs: [
+      "The archive door opens before either of you reaches it. There is no archive beyond it now. Rain crosses an endless road and stops perfectly at the gallery floor.",
+      "Silas’s phone lights with a message from Adrian’s disconnected number: YOU TOOK TOO LONG.",
+      "You do not choose whether Silas crosses. He has spent three years being told that grief invented the man he loved. He steps through the doorway because the smallest chance of Adrian is worth more to him than certainty without Adrian."
+    ],
+    prompt: "The road darkens around his ankles. You have seconds to decide how you follow.",
+    choices: [
+      {
+        id: "cross-beside",
+        label: "Cross beside him",
+        detail: "If the road takes someone, it will have to choose between you.",
+        effects: { devotion: 2, hunger: 1 },
+        character: { silasTrust: 2 },
+        clues: ["shared-crossing"],
+        consequence: "Silas does not thank you. He reaches for your hand once, briefly, when the gallery vanishes behind you.",
+        next: "road"
+      },
+      {
+        id: "tie-thread",
+        label: "Tie the curator’s red cord to his wrist",
+        detail: "A fragile anchor is still an anchor.",
+        effects: { mercy: 2, truth: 1 },
+        character: { silasTrust: 1 },
+        clues: ["red-tether"],
+        consequence: "Silas crosses. The cord stretches through the doorway after him, bright as an open vein.",
+        next: "road"
+      },
+      {
+        id: "lock-door",
+        label: "Try to lock the road away",
+        detail: "Keep the danger contained, even if Silas refuses.",
+        effects: { survival: 2, mercy: 1 },
+        character: { silasTrust: -1, silasResolve: 1 },
+        clues: ["broken-lock"],
+        consequence: "The lock turns. The gallery disappears instead. The only remaining direction is forward.",
+        next: "road"
+      }
+    ]
+  },
+  road: {
+    id: "road",
+    number: "IV",
+    title: "What the Road Requires",
+    scene: "road",
+    paragraphs: [
+      "Cars stand abandoned along the rain-black road, engines running, doors open. A wedding ring rests on one driver’s seat. A grocery list clings to another windshield. The people are absent; their lives have not noticed yet.",
+      "At the horizon waits the painting, larger than a billboard. Adrian stands inside it with one hand pressed to the canvas. His face is unfinished. Behind him crowd Elian and dozens of figures the world has already stopped mourning.",
+      "Words surface in the wet paint: GIVE THE ROAD A NAME, A WOUND, OR A WITNESS."
+    ],
+    prompt: "Silas moves toward Adrian. The painting begins to erase the sound of his footsteps.",
+    choices: [
+      {
+        id: "speak-name",
+        label: "Speak Adrian’s full name",
+        detail: "Make memory into an act of defiance.",
+        effects: { devotion: 2, truth: 2 },
+        character: { silasTrust: 1 },
+        consequence: "The road learns what Silas refused to forget.",
+        endingChoice: "name"
+      },
+      {
+        id: "wound-canvas",
+        label: "Cut the canvas open",
+        detail: "A door can bleed. Perhaps it can also die.",
+        effects: { mercy: 2, survival: 2 },
+        consequence: "The painting opens like a mouth forced to release its breath.",
+        endingChoice: "wound"
+      },
+      {
+        id: "enter-frame",
+        label: "Become the witness",
+        detail: "Step inside and remember everyone the world abandoned.",
+        effects: { hunger: 2, devotion: 1, survival: -1 },
+        consequence: "You cross the final border before Silas can stop you.",
+        endingChoice: "witness"
+      }
+    ]
+  }
+});
+
+const ENDINGS = Object.freeze({
+  remembered: {
+    id: "remembered",
+    title: "The Remembered Man",
+    seal: "DEVOTION REMEMBERED",
+    paragraphs: [
+      "You speak Adrian’s name until it becomes heavier than the road. Silas adds every private name he ever used for him—the beautiful ones, the foolish ones, the one meant only for darkness.",
+      "The canvas tears. Adrian falls into Silas’s arms, alive and remembering. Elian does not return. Neither do the others. The road accepted one name and kept the rest.",
+      "Adrian looks past Silas and stares directly at you. “There were five of us near the door,” he says. “You only see four.”"
+    ],
+    finalLine: "Somewhere behind the closed gallery wall, a fifth set of footsteps begins to follow yours."
+  },
+  stranger: {
+    id: "stranger",
+    title: "The Returned Stranger",
+    seal: "A NAME WITHOUT A MEMORY",
+    paragraphs: [
+      "You give the road Adrian’s name, but a name is not the same as a life. The canvas releases him unfinished.",
+      "Silas remembers every day they shared. Adrian remembers none of them. He studies Silas with the polite fear one offers a stranger who knows too much.",
+      "As you leave, Adrian calls you by a name you never gave him. The gallery lights go dark one by one."
+    ],
+    finalLine: "The road returned a body. It kept the love that made the body matter."
+  },
+  severed: {
+    id: "severed",
+    title: "The Mercy of an Empty Frame",
+    seal: "THE ROAD IS CLOSED",
+    paragraphs: [
+      "You cut through paint, linen, and something beneath both. Every abandoned engine stops at once. The gallery door returns around you.",
+      "The frame is empty. Adrian remains gone. Silas stands beside you, alive, with the red cord burned black around his wrist. He understands what you saved and what it cost him.",
+      "By dawn, the city remembers Elian existed. It still cannot remember where he went."
+    ],
+    finalLine: "The road is closed. Tonight, every mirror in the gallery reflects it anyway."
+  },
+  taken: {
+    id: "taken",
+    title: "What the Frame Kept",
+    seal: "SURVIVAL HAS A SHADOW",
+    paragraphs: [
+      "You wound the canvas, but there is no tether strong enough to pull Silas back. The road folds around him before the cut is complete.",
+      "The gallery returns. Adrian’s belongings remain in Silas’s apartment. Silas’s coat remains on the road. By morning, you are the only person who remembers either man.",
+      "On the repaired canvas, two figures walk side by side beneath a moonless sky. One turns as if he can still feel you watching."
+    ],
+    finalLine: "You saved the door from opening wider. The door kept everyone who taught you why it mattered."
+  },
+  fifthFigure: {
+    id: "fifthFigure",
+    title: "The Fifth Figure",
+    seal: "THE WITNESS ENTERS",
+    paragraphs: [
+      "You step through the canvas. The road is not empty. It is crowded with people living in the negative space of the world—unremembered, unfinished, waiting for someone to look directly at them.",
+      "Silas reaches for you from the other side. The surface seals between your fingers. Behind him, the gallery begins removing every trace that you were ever there.",
+      "Elian takes your hand. “It needed a witness who entered willingly,” he says. “Now it can leave.”"
+    ],
+    finalLine: "Outside the frame, the first road appears where no road existed yesterday."
+  }
+});
+
+const PATTERNS = Object.freeze({
+  devotion: {
+    title: "You chose the person over the explanation.",
+    body: "When absence demanded proof, you treated connection as evidence worth risking something for."
+  },
+  truth: {
+    title: "You kept turning toward what was real.",
+    body: "Even when the truth made the door more dangerous, you preferred it to a safer invention."
+  },
+  mercy: {
+    title: "You protected without pretending to own.",
+    body: "Your choices tried to preserve life while leaving another person’s will intact."
+  },
+  hunger: {
+    title: "Mystery pulled harder than warning pushed.",
+    body: "The unknown became most powerful precisely when it asked you to stop looking."
+  },
+  survival: {
+    title: "You preserved a way home.",
+    body: "You treated survival as a responsibility, even when the story tried to rename it cowardice."
+  }
+});
+
+function resolveEnding(state, endingChoice) {
+  const echo = state.echoes;
+  const hasTether = state.clues.includes("red-tether");
+
+  if (endingChoice === "name") {
+    return echo.devotion + echo.truth >= 7 ? "remembered" : "stranger";
+  }
+
+  if (endingChoice === "wound") {
+    return hasTether || echo.mercy >= 5 ? "severed" : "taken";
+  }
+
+  return "fifthFigure";
+}
+
+function strongestEcho(echoes) {
+  const priority = ["devotion", "truth", "mercy", "hunger", "survival"];
+  return priority.reduce((best, key) => (echoes[key] > echoes[best] ? key : best), priority[0]);
+}
+
+function validateStory() {
+  const errors = [];
+  const endingChoices = new Set();
+
+  for (const [nodeId, node] of Object.entries(STORY_NODES)) {
+    if (node.id !== nodeId) errors.push(`Node key ${nodeId} does not match id ${node.id}.`);
+    if (!node.choices?.length) errors.push(`Node ${nodeId} has no choices.`);
+
+    for (const choice of node.choices ?? []) {
+      if (!choice.id || !choice.label) errors.push(`Node ${nodeId} contains an incomplete choice.`);
+      if (choice.next && !STORY_NODES[choice.next]) errors.push(`Choice ${choice.id} points to missing node ${choice.next}.`);
+      if (!choice.next && !choice.endingChoice) errors.push(`Choice ${choice.id} has no destination.`);
+      if (choice.endingChoice) endingChoices.add(choice.endingChoice);
+      for (const key of Object.keys(choice.effects ?? {})) {
+        if (!ECHO_KEYS.includes(key)) errors.push(`Choice ${choice.id} uses unknown Echo ${key}.`);
+      }
+    }
+  }
+
+  for (const required of ["name", "wound", "witness"]) {
+    if (!endingChoices.has(required)) errors.push(`Final choice ${required} is unreachable.`);
+  }
+
+  return errors;
+}
+
+
+const STORAGE_KEY = "veyloryth.unwritten.v1";
+const SCHEMA_VERSION = 1;
+
+const DEFAULT_SETTINGS = Object.freeze({
+  reducedMotion: false,
+  highContrast: false,
+  textSize: "standard",
+  sound: false
+});
+
+function createInitialState() {
+  return {
+    schemaVersion: SCHEMA_VERSION,
+    screen: "gate",
+    ageConfirmed: false,
+    keyName: "",
+    currentNodeId: "gallery",
+    echoes: Object.fromEntries(ECHO_KEYS.map((key) => [key, 0])),
+    clues: [],
+    history: [],
+    character: {
+      silasTrust: 0,
+      silasResolve: 2
+    },
+    endingId: null,
+    discoveredEndings: [],
+    settings: { ...DEFAULT_SETTINGS },
+    updatedAt: null
+  };
+}
+
+function safeNumber(value) {
+  return Number.isFinite(value) ? value : 0;
+}
+
+function sanitizeState(candidate) {
+  const fresh = createInitialState();
+  if (!candidate || candidate.schemaVersion !== SCHEMA_VERSION) return fresh;
+
+  const currentNodeId = STORY_NODES[candidate.currentNodeId] ? candidate.currentNodeId : fresh.currentNodeId;
+  const endingId = candidate.endingId && ENDINGS[candidate.endingId] ? candidate.endingId : null;
+
+  return {
+    ...fresh,
+    screen: ["gate", "threshold", "story", "ending"].includes(candidate.screen) ? candidate.screen : fresh.screen,
+    ageConfirmed: Boolean(candidate.ageConfirmed),
+    keyName: String(candidate.keyName ?? "").slice(0, 32),
+    currentNodeId,
+    echoes: Object.fromEntries(ECHO_KEYS.map((key) => [key, safeNumber(candidate.echoes?.[key])])),
+    clues: Array.isArray(candidate.clues) ? [...new Set(candidate.clues.map(String))] : [],
+    history: Array.isArray(candidate.history)
+      ? candidate.history
+          .filter((entry) => STORY_NODES[entry?.nodeId]?.choices.some((choice) => choice.id === entry.choiceId))
+          .slice(-24)
+      : [],
+    character: {
+      silasTrust: safeNumber(candidate.character?.silasTrust),
+      silasResolve: safeNumber(candidate.character?.silasResolve)
+    },
+    endingId,
+    discoveredEndings: Array.isArray(candidate.discoveredEndings)
+      ? [...new Set(candidate.discoveredEndings.filter((id) => ENDINGS[id]))]
+      : [],
+    settings: {
+      reducedMotion: Boolean(candidate.settings?.reducedMotion),
+      highContrast: Boolean(candidate.settings?.highContrast),
+      textSize: ["standard", "large", "largest"].includes(candidate.settings?.textSize)
+        ? candidate.settings.textSize
+        : DEFAULT_SETTINGS.textSize,
+      sound: Boolean(candidate.settings?.sound)
+    },
+    updatedAt: typeof candidate.updatedAt === "string" ? candidate.updatedAt : null
+  };
+}
+
+function resolveStorage(storage) {
+  if (storage) return storage;
+  try {
+    return globalThis.localStorage ?? null;
+  } catch {
+    return null;
+  }
+}
+
+function loadState(storage) {
+  const target = resolveStorage(storage);
+  if (!target) return createInitialState();
+  try {
+    const raw = target.getItem(STORAGE_KEY);
+    return raw ? sanitizeState(JSON.parse(raw)) : createInitialState();
+  } catch {
+    return createInitialState();
+  }
+}
+
+function saveState(state, storage) {
+  const saved = sanitizeState({ ...state, updatedAt: new Date().toISOString() });
+  const target = resolveStorage(storage);
+  try {
+    if (target) target.setItem(STORAGE_KEY, JSON.stringify(saved));
+  } catch {
+    // The story remains playable even when private browsing blocks local storage.
+  }
+  return saved;
+}
+
+function deleteSavedState(storage) {
+  const target = resolveStorage(storage);
+  try {
+    if (target) target.removeItem(STORAGE_KEY);
+  } catch {
+    // There is nothing else to delete when storage is unavailable.
+  }
+  return createInitialState();
+}
+
+function beginThreshold(state) {
+  return sanitizeState({ ...state, ageConfirmed: true, screen: "threshold" });
+}
+
+function beginStory(state, keyName = "") {
+  const base = state.history.length || state.endingId ? restartStory(state) : state;
+  return sanitizeState({
+    ...base,
+    ageConfirmed: true,
+    screen: "story",
+    keyName: String(keyName).trim().slice(0, 32),
+    currentNodeId: "gallery"
+  });
+}
+
+function applyChoice(state, choiceId) {
+  if (state.screen !== "story") throw new Error("A story choice cannot be applied outside the story.");
+  const node = STORY_NODES[state.currentNodeId];
+  if (!node) throw new Error(`Unknown story node: ${state.currentNodeId}`);
+  const choice = node.choices.find((item) => item.id === choiceId);
+  if (!choice) throw new Error(`Unknown choice ${choiceId} for node ${node.id}`);
+
+  const echoes = { ...state.echoes };
+  for (const [key, delta] of Object.entries(choice.effects ?? {})) {
+    echoes[key] = safeNumber(echoes[key]) + safeNumber(delta);
+  }
+
+  const character = { ...state.character };
+  for (const [key, delta] of Object.entries(choice.character ?? {})) {
+    character[key] = safeNumber(character[key]) + safeNumber(delta);
+  }
+
+  const historyEntry = {
+    nodeId: node.id,
+    choiceId: choice.id,
+    consequence: choice.consequence
+  };
+
+  const next = sanitizeState({
+    ...state,
+    echoes,
+    character,
+    clues: [...state.clues, ...(choice.clues ?? [])],
+    history: [...state.history, historyEntry]
+  });
+
+  if (choice.endingChoice) {
+    const endingId = resolveEnding(next, choice.endingChoice);
+    return sanitizeState({
+      ...next,
+      screen: "ending",
+      endingId,
+      discoveredEndings: [...next.discoveredEndings, endingId]
+    });
+  }
+
+  return sanitizeState({ ...next, currentNodeId: choice.next });
+}
+
+function restartStory(state) {
+  const fresh = createInitialState();
+  return sanitizeState({
+    ...fresh,
+    ageConfirmed: state.ageConfirmed,
+    screen: state.ageConfirmed ? "threshold" : "gate",
+    keyName: state.keyName,
+    discoveredEndings: state.discoveredEndings,
+    settings: state.settings
+  });
+}
+
+function getPattern(state) {
+  const key = strongestEcho(state.echoes);
+  return { key, ...PATTERNS[key] };
+}
+
+function getProgress(state) {
+  const order = Object.keys(STORY_NODES);
+  const index = Math.max(0, order.indexOf(state.currentNodeId));
+  return { current: index + 1, total: order.length };
+}
+
+function getRecentConsequence(state) {
+  return state.history.at(-1)?.consequence ?? null;
+}
+
+function summarizeBehavior(state) {
+  return ECHO_KEYS.map((key) => ({ key, value: state.echoes[key] }))
+    .filter((entry) => entry.value !== 0)
+    .sort((a, b) => b.value - a.value);
+}
+
+
+class Soundscape {
+  constructor() {
+    this.context = null;
+    this.nodes = [];
+    this.enabled = false;
+  }
+
+  async setEnabled(enabled) {
+    this.enabled = Boolean(enabled);
+    if (!this.enabled) {
+      this.stop();
+      return;
+    }
+
+    const AudioContext = globalThis.AudioContext || globalThis.webkitAudioContext;
+    if (!AudioContext) return;
+
+    if (!this.context) this.context = new AudioContext();
+    if (this.context.state === "suspended") await this.context.resume();
+    if (this.nodes.length) return;
+
+    const master = this.context.createGain();
+    master.gain.setValueAtTime(0.0001, this.context.currentTime);
+    master.gain.exponentialRampToValueAtTime(0.022, this.context.currentTime + 1.8);
+    master.connect(this.context.destination);
+
+    const low = this.context.createOscillator();
+    const lowGain = this.context.createGain();
+    low.type = "sine";
+    low.frequency.value = 43;
+    lowGain.gain.value = 0.65;
+    low.connect(lowGain).connect(master);
+
+    const high = this.context.createOscillator();
+    const highGain = this.context.createGain();
+    high.type = "sine";
+    high.frequency.value = 86.4;
+    high.detune.value = -9;
+    highGain.gain.value = 0.12;
+    high.connect(highGain).connect(master);
+
+    low.start();
+    high.start();
+    this.nodes = [low, high, lowGain, highGain, master];
+  }
+
+  pulse(tone = 196) {
+    if (!this.enabled || !this.context) return;
+    const oscillator = this.context.createOscillator();
+    const gain = this.context.createGain();
+    oscillator.type = "sine";
+    oscillator.frequency.value = tone;
+    gain.gain.setValueAtTime(0.0001, this.context.currentTime);
+    gain.gain.exponentialRampToValueAtTime(0.035, this.context.currentTime + 0.02);
+    gain.gain.exponentialRampToValueAtTime(0.0001, this.context.currentTime + 0.42);
+    oscillator.connect(gain).connect(this.context.destination);
+    oscillator.start();
+    oscillator.stop(this.context.currentTime + 0.45);
+  }
+
+  stop() {
+    for (const node of this.nodes) {
+      try {
+        if (typeof node.stop === "function") node.stop();
+        if (typeof node.disconnect === "function") node.disconnect();
+      } catch {
+        // A previously stopped audio node can safely be ignored.
+      }
+    }
+    this.nodes = [];
+  }
+}
+
+
+const app = document.querySelector("#app");
+const soundscape = new Soundscape();
+let state = loadState();
+let pendingDeletion = false;
+
+const escapeHtml = (value) =>
+  String(value)
+    .replaceAll("&", "&amp;")
+    .replaceAll("<", "&lt;")
+    .replaceAll(">", "&gt;")
+    .replaceAll('"', "&quot;")
+    .replaceAll("'", "&#039;");
+
+function persist(nextState) {
+  state = saveState(nextState);
+  render();
+}
+
+function applyPreferences() {
+  document.documentElement.dataset.motion = state.settings.reducedMotion ? "reduced" : "full";
+  document.documentElement.dataset.contrast = state.settings.highContrast ? "high" : "standard";
+  document.documentElement.dataset.textSize = state.settings.textSize;
+}
+
+function fracturedKey({ compact = false } = {}) {
+  return `
+    <svg class="fractured-key${compact ? " fractured-key--compact" : ""}" viewBox="0 0 320 320" aria-hidden="true">
+      <defs>
+        <linearGradient id="key-gold" x1="0" y1="0" x2="1" y2="1">
+          <stop offset="0" stop-color="#fff0b5" />
+          <stop offset="0.44" stop-color="#d9b76a" />
+          <stop offset="1" stop-color="#735424" />
+        </linearGradient>
+      </defs>
+      <circle cx="112" cy="104" r="49" fill="none" stroke="url(#key-gold)" stroke-width="14" />
+      <path d="M147 140 247 240m-29-29 22-22m-2 42 20-20" fill="none" stroke="url(#key-gold)" stroke-linecap="round" stroke-width="17" />
+      <path d="m161 154-17 25 27-10-13 31 35-12" fill="none" stroke="#0a0b0e" stroke-linecap="round" stroke-linejoin="round" stroke-width="7" />
+    </svg>`;
+}
+
+function renderGate() {
+  return `
+    <main id="story-main" class="threshold-screen threshold-screen--gate">
+      <section class="threshold-copy" aria-labelledby="gate-title">
+        <p class="eyebrow">A Veyloryth Story</p>
+        <div class="key-stage">${fracturedKey()}</div>
+        <p class="collection-mark">UNWRITTEN</p>
+        <h1 id="gate-title">The Vanishing Road</h1>
+        <p class="threshold-line">${STORY_META.tagline}</p>
+        <p class="content-note">${STORY_META.contentNote}</p>
+
+        <div class="age-gate">
+          <label class="check-row">
+            <input id="age-confirmation" type="checkbox" />
+            <span>I confirm that I am 18 or older.</span>
+          </label>
+          <button class="primary-action" type="button" data-action="confirm-age" disabled>
+            Approach the Threshold
+            <span aria-hidden="true">→</span>
+          </button>
+        </div>
+
+        <div class="quiet-actions" aria-label="Information and settings">
+          <button class="text-action" type="button" data-dialog="memory-dialog">What this remembers</button>
+          <button class="text-action" type="button" data-dialog="settings-dialog">Accessibility</button>
+        </div>
+        <p class="byline">Written by ${STORY_META.author}</p>
+      </section>
+    </main>`;
+}
+
+function renderThreshold() {
+  const resumable = state.history.length > 0 && state.currentNodeId !== "gallery";
+  return `
+    <main id="story-main" class="threshold-screen threshold-screen--name">
+      <section class="threshold-copy narrow" aria-labelledby="threshold-title">
+        <p class="eyebrow">The Obsidian Threshold</p>
+        <div class="key-stage key-stage--small">${fracturedKey({ compact: true })}</div>
+        <h1 id="threshold-title">The lock has noticed you.</h1>
+        <p class="threshold-line">A name is optional. Your choices are not.</p>
+        <form class="name-form" data-form="begin-story">
+          <label for="key-name">What may the story call you?</label>
+          <input
+            id="key-name"
+            name="keyName"
+            type="text"
+            maxlength="32"
+            autocomplete="off"
+            value="${escapeHtml(state.keyName)}"
+            placeholder="Leave blank to remain unnamed"
+          />
+          <p class="field-note">This name and your progress stay in this browser.</p>
+          <button class="primary-action" type="submit">
+            ${resumable ? "Begin again" : "Turn the key"}
+            <span aria-hidden="true">→</span>
+          </button>
+        </form>
+        <div class="quiet-actions">
+          <button class="text-action" type="button" data-dialog="memory-dialog">Story memory</button>
+          <button class="text-action" type="button" data-dialog="settings-dialog">Settings</button>
+        </div>
+      </section>
+    </main>`;
+}
+
+function getDynamicParagraph(nodeId) {
+  if (nodeId === "door") {
+    if (state.character.silasTrust >= 2) {
+      return "Before crossing, Silas gives you the truth he has guarded for three years: Adrian vanished the night Silas asked him to leave. He has never known whether the road answered anger or regret.";
+    }
+    if (state.character.silasTrust <= -1) {
+      return "Silas conceals something before crossing. You see the decision happen behind his eyes. Whatever truth he keeps, he trusts the road with it more than he trusts you.";
+    }
+  }
+
+  if (nodeId === "road") {
+    if (state.clues.includes("red-tether")) {
+      return "The red cord remains tied between you and Silas. Every time Adrian moves inside the painting, the thread pulls toward him like a compass needle.";
+    }
+    if (state.clues.includes("shared-crossing")) {
+      return "Your shadows have fused at the edges. When Silas moves, yours follows him a fraction too late.";
+    }
+    if (state.clues.includes("broken-lock")) {
+      return "Behind you there is no door, no gallery, and no city—only more road. Containment has become escape.";
+    }
+  }
+
+  return null;
+}
+
+function renderScene(scene) {
+  if (scene === "gallery") {
+    return `
+      <div class="scene-art scene-art--gallery" role="img" aria-label="An empty gilt frame hangs in a dark gallery while a phone glows beneath it.">
+        <span class="gallery-frame"><i></i></span>
+        <span class="gallery-phone"></span>
+        <span class="gallery-shadow"></span>
+      </div>`;
+  }
+
+  if (scene === "silas") {
+    return `
+      <div class="scene-art scene-art--silas" role="img" aria-label="A solitary man faces a painting in which four figures walk down a distant road.">
+        <span class="silas-figure"></span>
+        <span class="painted-road"></span>
+        <span class="painted-figures"><i></i><i></i><i></i><i></i></span>
+      </div>`;
+  }
+
+  if (scene === "door") {
+    return `
+      <div class="scene-art scene-art--door" role="img" aria-label="An open doorway reveals an impossible rain-dark road.">
+        <span class="door-frame"></span>
+        <span class="door-road"></span>
+        <span class="door-rain"></span>
+        <span class="door-figure"></span>
+      </div>`;
+  }
+
+  return `
+    <div class="scene-art scene-art--road" role="img" aria-label="An endless black road narrows into a living painting filled with missing figures.">
+      <span class="road-horizon"></span>
+      <span class="road-line road-line--left"></span>
+      <span class="road-line road-line--right"></span>
+      <span class="road-frame"><i></i><i></i><i></i><i></i><i></i></span>
+    </div>`;
+}
+
+function renderStoryHeader(progress) {
+  return `
+    <header class="story-header">
+      <a class="brand-lockup" href="#" data-action="threshold-home" aria-label="Return to the Threshold">
+        ${fracturedKey({ compact: true })}
+        <span><strong>VEYLORYTH</strong><small>UNWRITTEN</small></span>
+      </a>
+      <div class="story-tools">
+        <span class="progress-label" aria-label="Chapter ${progress.current} of ${progress.total}">${progress.current} / ${progress.total}</span>
+        <button class="icon-action" type="button" data-dialog="memory-dialog" aria-label="Open story memory">
+          <span aria-hidden="true">◇</span>
+        </button>
+        <button class="icon-action" type="button" data-dialog="settings-dialog" aria-label="Open settings">
+          <span aria-hidden="true">☼</span>
+        </button>
+      </div>
+    </header>`;
+}
+
+function renderProgress(progress) {
+  return `
+    <div class="chapter-progress" aria-hidden="true">
+      ${Array.from({ length: progress.total }, (_, index) => `<i class="${index < progress.current ? "is-lit" : ""}"></i>`).join("")}
+    </div>`;
+}
+
+function renderStory() {
+  const node = STORY_NODES[state.currentNodeId];
+  const progress = getProgress(state);
+  const recent = getRecentConsequence(state);
+  const dynamic = getDynamicParagraph(node.id);
+  const addressedName = state.keyName ? `<span class="addressed-name">${escapeHtml(state.keyName)}</span>, ` : "";
+
+  return `
+    <main id="story-main" class="story-screen">
+      ${renderStoryHeader(progress)}
+      ${renderProgress(progress)}
+      <div class="story-layout">
+        <section class="story-copy" aria-labelledby="chapter-title">
+          <div class="chapter-heading">
+            <p class="eyebrow">Chapter ${node.number}</p>
+            <h1 id="chapter-title">${node.title}</h1>
+          </div>
+
+          ${recent ? `<aside class="echo-notice"><span>Previous Echo</span><p>${escapeHtml(recent)}</p></aside>` : ""}
+          ${renderScene(node.scene)}
+
+          <div class="prose">
+            ${node.paragraphs.map((paragraph) => `<p>${paragraph}</p>`).join("")}
+            ${dynamic ? `<p class="dynamic-copy">${dynamic}</p>` : ""}
+          </div>
+
+          ${node.autonomy ? `<aside class="autonomy-note"><span aria-hidden="true">✦</span><p>${node.autonomy}</p></aside>` : ""}
+
+          <section class="decision" aria-labelledby="decision-prompt">
+            <p id="decision-prompt" class="decision-prompt">${addressedName}${node.prompt}</p>
+            <div class="choice-list">
+              ${node.choices
+                .map(
+                  (choice, index) => `
+                    <button class="choice-card" type="button" data-choice="${choice.id}">
+                      <span class="choice-number">0${index + 1}</span>
+                      <span class="choice-copy"><strong>${choice.label}</strong><small>${choice.detail}</small></span>
+                      <span class="choice-arrow" aria-hidden="true">↗</span>
+                    </button>`
+                )
+                .join("")}
+            </div>
+          </section>
+        </section>
+      </div>
+      ${renderFooter()}
+    </main>`;
+}
+
+function renderEndingArt(endingId) {
+  return `
+    <div class="ending-art ending-art--${endingId}" aria-hidden="true">
+      <span class="ending-frame"></span>
+      <span class="ending-crack"></span>
+      <span class="ending-figure ending-figure--one"></span>
+      <span class="ending-figure ending-figure--two"></span>
+    </div>`;
+}
+
+function renderEnding() {
+  const ending = ENDINGS[state.endingId];
+  const pattern = getPattern(state);
+  const displayName = state.keyName ? escapeHtml(state.keyName) : "Unnamed Key";
+
+  return `
+    <main id="story-main" class="ending-screen">
+      ${renderStoryHeader({ current: 4, total: 4 })}
+      <article class="ending-layout" aria-labelledby="ending-title">
+        <p class="eyebrow">Ending discovered</p>
+        <p class="ending-seal">${ending.seal}</p>
+        <h1 id="ending-title">${ending.title}</h1>
+        ${renderEndingArt(ending.id)}
+        <div class="prose prose--ending">
+          ${ending.paragraphs.map((paragraph) => `<p>${paragraph}</p>`).join("")}
+        </div>
+        <blockquote>${ending.finalLine}</blockquote>
+
+        <section class="pattern-card" aria-labelledby="pattern-title">
+          <p class="eyebrow">The Echo Veyloryth observed</p>
+          <h2 id="pattern-title">${pattern.title}</h2>
+          <p>${pattern.body}</p>
+          <p class="pattern-caveat">This describes ${displayName}’s behavior in this playthrough. It is not a diagnosis or a claim about the person behind the key.</p>
+        </section>
+
+        <div class="ending-actions">
+          <button class="primary-action" type="button" data-action="restart">Turn the key again</button>
+          <button class="secondary-action" type="button" data-dialog="memory-dialog">Read the choices it remembers</button>
+        </div>
+        <p class="ending-count">${state.discoveredEndings.length} of ${Object.keys(ENDINGS).length} endings remembered on this device</p>
+      </article>
+      ${renderFooter()}
+    </main>`;
+}
+
+function renderFooter() {
+  return `
+    <footer class="site-footer">
+      <p>A Veyloryth story by ${STORY_META.author}</p>
+      <p>Prototype progress is stored only on this device.</p>
+    </footer>`;
+}
+
+function renderSettingsDialog() {
+  return `
+    <dialog id="settings-dialog" class="modal">
+      <form method="dialog" class="modal-card">
+        <div class="modal-heading">
+          <div><p class="eyebrow">Veyloryth</p><h2>Reading settings</h2></div>
+          <button class="close-action" value="close" aria-label="Close settings">×</button>
+        </div>
+        <label class="setting-row">
+          <span><strong>Text size</strong><small>Adjust story and choice text.</small></span>
+          <select name="textSize" data-setting="textSize">
+            <option value="standard" ${state.settings.textSize === "standard" ? "selected" : ""}>Standard</option>
+            <option value="large" ${state.settings.textSize === "large" ? "selected" : ""}>Large</option>
+            <option value="largest" ${state.settings.textSize === "largest" ? "selected" : ""}>Largest</option>
+          </select>
+        </label>
+        <label class="setting-row">
+          <span><strong>Reduce motion</strong><small>Stops decorative movement and transitions.</small></span>
+          <input type="checkbox" data-setting="reducedMotion" ${state.settings.reducedMotion ? "checked" : ""} />
+        </label>
+        <label class="setting-row">
+          <span><strong>High contrast</strong><small>Strengthens text, borders, and focus states.</small></span>
+          <input type="checkbox" data-setting="highContrast" ${state.settings.highContrast ? "checked" : ""} />
+        </label>
+        <label class="setting-row">
+          <span><strong>Ambient sound</strong><small>A low generated tone. Never starts automatically.</small></span>
+          <input type="checkbox" data-setting="sound" ${state.settings.sound ? "checked" : ""} />
+        </label>
+        <p class="modal-footnote">All story information and settings stay inside this browser in this prototype.</p>
+      </form>
+    </dialog>`;
+}
+
+function renderMemoryDialog() {
+  const choices = state.history.map((entry) => {
+    const choice = STORY_NODES[entry.nodeId]?.choices.find((item) => item.id === entry.choiceId);
+    return choice ? `<li><span>${STORY_NODES[entry.nodeId].title}</span><strong>${choice.label}</strong></li>` : "";
+  });
+  const behavior = summarizeBehavior(state);
+
+  return `
+    <dialog id="memory-dialog" class="modal">
+      <div class="modal-card">
+        <div class="modal-heading">
+          <div><p class="eyebrow">Private memory</p><h2>What this prototype remembers</h2></div>
+          <button class="close-action" type="button" data-close-dialog aria-label="Close story memory">×</button>
+        </div>
+        <p class="memory-explainer">It records the choices made in this story and looks for repeated play patterns. Quiz answers are not treated as proof of character. Nothing is uploaded by this version.</p>
+        ${
+          choices.length
+            ? `<ol class="memory-list">${choices.join("")}</ol>`
+            : `<p class="empty-memory">No decisions have been remembered yet.</p>`
+        }
+        ${
+          behavior.length
+            ? `<p class="echo-whisper">The strongest current Echo is <strong>${ECHO_LABELS[behavior[0].key]}</strong>. Exact scores remain hidden so choices feel like story, not a personality test.</p>`
+            : ""
+        }
+        <div class="memory-actions">
+          <button class="secondary-action" type="button" data-action="restart">Restart this story</button>
+          <button class="danger-action" type="button" data-action="delete-memory">${pendingDeletion ? "Press again to delete everything" : "Delete all local memory"}</button>
+        </div>
+      </div>
+    </dialog>`;
+}
+
+function render() {
+  applyPreferences();
+  const screen =
+    state.screen === "gate"
+      ? renderGate()
+      : state.screen === "threshold"
+        ? renderThreshold()
+        : state.screen === "ending"
+          ? renderEnding()
+          : renderStory();
+
+  app.innerHTML = `${screen}${renderSettingsDialog()}${renderMemoryDialog()}`;
+  document.title = state.screen === "story" ? `${STORY_NODES[state.currentNodeId].title} — ${STORY_META.title}` : `Veyloryth: ${STORY_META.title}`;
+}
+
+function openDialog(id) {
+  const dialog = document.getElementById(id);
+  if (dialog?.showModal) dialog.showModal();
+}
+
+function closeContainingDialog(target) {
+  target.closest("dialog")?.close();
+}
+
+app.addEventListener("change", async (event) => {
+  if (event.target.id === "age-confirmation") {
+    const button = app.querySelector('[data-action="confirm-age"]');
+    if (button) button.disabled = !event.target.checked;
+    return;
+  }
+
+  const setting = event.target.dataset.setting;
+  if (!setting) return;
+  const value = event.target.type === "checkbox" ? event.target.checked : event.target.value;
+  state = saveState({ ...state, settings: { ...state.settings, [setting]: value } });
+  applyPreferences();
+  if (setting === "sound") await soundscape.setEnabled(value);
+});
+
+app.addEventListener("submit", (event) => {
+  if (event.target.dataset.form !== "begin-story") return;
+  event.preventDefault();
+  const form = new FormData(event.target);
+  persist(beginStory(state, form.get("keyName") ?? ""));
+  soundscape.pulse(164);
+  window.scrollTo({ top: 0, behavior: state.settings.reducedMotion ? "auto" : "smooth" });
+});
+
+app.addEventListener("click", async (event) => {
+  const button = event.target.closest("button, a");
+  if (!button) return;
+
+  if (state.settings.sound) await soundscape.setEnabled(true);
+
+  if (button.dataset.dialog) {
+    event.preventDefault();
+    openDialog(button.dataset.dialog);
+    return;
+  }
+
+  if (button.hasAttribute("data-close-dialog")) {
+    closeContainingDialog(button);
+    return;
+  }
+
+  if (button.dataset.choice) {
+    button.disabled = true;
+    soundscape.pulse(146 + state.history.length * 18);
+    persist(applyChoice(state, button.dataset.choice));
+    window.scrollTo({ top: 0, behavior: state.settings.reducedMotion ? "auto" : "smooth" });
+    return;
+  }
+
+  switch (button.dataset.action) {
+    case "confirm-age":
+      if (!app.querySelector("#age-confirmation")?.checked) return;
+      persist(beginThreshold(state));
+      soundscape.pulse(174);
+      break;
+    case "threshold-home":
+      event.preventDefault();
+      persist({ ...state, screen: "threshold" });
+      break;
+    case "restart":
+      pendingDeletion = false;
+      persist(restartStory(state));
+      break;
+    case "delete-memory":
+      if (!pendingDeletion) {
+        pendingDeletion = true;
+        render();
+        openDialog("memory-dialog");
+      } else {
+        pendingDeletion = false;
+        soundscape.stop();
+        state = deleteSavedState();
+        render();
+      }
+      break;
+    default:
+      break;
+  }
+});
+
+document.addEventListener("visibilitychange", () => {
+  if (document.hidden) soundscape.stop();
+});
+
+render();
+
+if ("serviceWorker" in navigator && location.protocol !== "file:") {
+  window.addEventListener("load", () => navigator.serviceWorker.register("./sw.js").catch(() => {}));
+}
+</script>
+  </body>
+</html>
