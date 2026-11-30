@@ -10,33 +10,102 @@
 
 import { Route as rootRouteImport } from './routes/__root'
 import { Route as IndexRouteImport } from './routes/index'
+import { Route as DiscoverRouteImport } from './routes/discover'
+import { Route as EchoesRouteImport } from './routes/echoes'
+import { Route as CharactersIdRouteImport } from './routes/characters.$id'
+import { Route as StoriesEchoRouteImport } from './routes/stories.echo'
+import { Route as StoriesShadowsRouteImport } from './routes/stories.shadows'
 
 const IndexRoute = IndexRouteImport.update({
   id: '/',
   path: '/',
   getParentRoute: () => rootRouteImport,
 } as any)
+const DiscoverRoute = DiscoverRouteImport.update({
+  id: '/discover',
+  path: '/discover',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const EchoesRoute = EchoesRouteImport.update({
+  id: '/echoes',
+  path: '/echoes',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const CharactersIdRoute = CharactersIdRouteImport.update({
+  id: '/characters/$id',
+  path: '/characters/$id',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const StoriesEchoRoute = StoriesEchoRouteImport.update({
+  id: '/stories/echo',
+  path: '/stories/echo',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const StoriesShadowsRoute = StoriesShadowsRouteImport.update({
+  id: '/stories/shadows',
+  path: '/stories/shadows',
+  getParentRoute: () => rootRouteImport,
+} as any)
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
+  '/discover': typeof DiscoverRoute
+  '/echoes': typeof EchoesRoute
+  '/characters/$id': typeof CharactersIdRoute
+  '/stories/echo': typeof StoriesEchoRoute
+  '/stories/shadows': typeof StoriesShadowsRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
+  '/discover': typeof DiscoverRoute
+  '/echoes': typeof EchoesRoute
+  '/characters/$id': typeof CharactersIdRoute
+  '/stories/echo': typeof StoriesEchoRoute
+  '/stories/shadows': typeof StoriesShadowsRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
+  '/discover': typeof DiscoverRoute
+  '/echoes': typeof EchoesRoute
+  '/characters/$id': typeof CharactersIdRoute
+  '/stories/echo': typeof StoriesEchoRoute
+  '/stories/shadows': typeof StoriesShadowsRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
-  fullPaths: '/'
+  fullPaths:
+    | '/'
+    | '/discover'
+    | '/echoes'
+    | '/characters/$id'
+    | '/stories/echo'
+    | '/stories/shadows'
   fileRoutesByTo: FileRoutesByTo
-  to: '/'
-  id: '__root__' | '/'
+  to:
+    | '/'
+    | '/discover'
+    | '/echoes'
+    | '/characters/$id'
+    | '/stories/echo'
+    | '/stories/shadows'
+  id:
+    | '__root__'
+    | '/'
+    | '/discover'
+    | '/echoes'
+    | '/characters/$id'
+    | '/stories/echo'
+    | '/stories/shadows'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
+  DiscoverRoute: typeof DiscoverRoute
+  EchoesRoute: typeof EchoesRoute
+  CharactersIdRoute: typeof CharactersIdRoute
+  StoriesEchoRoute: typeof StoriesEchoRoute
+  StoriesShadowsRoute: typeof StoriesShadowsRoute
 }
 
 declare module '@tanstack/react-router' {
@@ -48,11 +117,51 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof IndexRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/discover': {
+      id: '/discover'
+      path: '/discover'
+      fullPath: '/discover'
+      preLoaderRoute: typeof DiscoverRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/echoes': {
+      id: '/echoes'
+      path: '/echoes'
+      fullPath: '/echoes'
+      preLoaderRoute: typeof EchoesRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/characters/$id': {
+      id: '/characters/$id'
+      path: '/characters/$id'
+      fullPath: '/characters/$id'
+      preLoaderRoute: typeof CharactersIdRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/stories/echo': {
+      id: '/stories/echo'
+      path: '/stories/echo'
+      fullPath: '/stories/echo'
+      preLoaderRoute: typeof StoriesEchoRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/stories/shadows': {
+      id: '/stories/shadows'
+      path: '/stories/shadows'
+      fullPath: '/stories/shadows'
+      preLoaderRoute: typeof StoriesShadowsRouteImport
+      parentRoute: typeof rootRouteImport
+    }
   }
 }
 
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
+  DiscoverRoute: DiscoverRoute,
+  EchoesRoute: EchoesRoute,
+  CharactersIdRoute: CharactersIdRoute,
+  StoriesEchoRoute: StoriesEchoRoute,
+  StoriesShadowsRoute: StoriesShadowsRoute,
 }
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)

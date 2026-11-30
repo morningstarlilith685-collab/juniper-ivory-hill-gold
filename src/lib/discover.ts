@@ -17,6 +17,10 @@ export const FAQS = [
     a: "Choices are specific acts. The night keeps them as echoes: who you protected, what you told, what you refused. It does not grade your personality.",
   },
   {
+    q: "What is a good dark romance interactive story with emotional depth?",
+    a: "Veyloryth is a cinematic M/M interactive story: dark romance, sensual tension, and choices that leave echoes. It is closer to a visual novel than a puzzle, and the open nights are free.",
+  },
+  {
     q: "Is Veyloryth free, and who is it for?",
     a: "The nights you can enter are free. Veyloryth is an 18+ experience. Nothing is sold to unlock the decent ending, and scenes are not interrupted by advertisements.",
   },
@@ -31,7 +35,8 @@ export function discoverGraph() {
         name: "Veyloryth",
         applicationCategory: "GameApplication",
         genre: ["Interactive Fiction", "Visual Novel", "Romance"],
-        description: PAGE_DESCRIPTION,
+        description:
+          "Cinematic M/M interactive stories with dark romance, sensual tension, and choice-driven narratives.",
         offers: { "@type": "Offer", price: "0", priceCurrency: "USD" },
       },
       {

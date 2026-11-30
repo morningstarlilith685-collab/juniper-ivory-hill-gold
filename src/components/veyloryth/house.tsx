@@ -1,3 +1,4 @@
+import { Link } from "@tanstack/react-router";
 import { publicUrl } from "@/lib/story/media";
 import type { Mark } from "@/lib/unwritten/vanishing";
 import type { MirrorPath } from "@/lib/story/store";
@@ -147,6 +148,11 @@ export function House({
             <p className="mt-6 text-center text-lg italic text-cream/60">
               The nights you can enter are free. This house does not sell the decent ending, and it does not
               interrupt a scene with an advertisement.
+            </p>
+            <p className="mt-4 text-center">
+              <Link to="/discover" className="font-display text-xs tracking-widest text-gold">
+                THE PUBLIC PAGE
+              </Link>
             </p>
       </div>
     </main>

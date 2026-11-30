@@ -1,7 +1,8 @@
+import { Link } from "@tanstack/react-router";
 import { publicUrl } from "@/lib/story/media";
 import { FAQS } from "@/lib/discover";
 
-export function Landing({ onEnter }: { onEnter: () => void }) {
+export function Landing({ enterHref = "/" }: { enterHref?: "/" }) {
   return (
     <main className="mx-auto min-h-svh w-full max-w-3xl pb-24">
       <img
@@ -35,22 +36,22 @@ export function Landing({ onEnter }: { onEnter: () => void }) {
             The worlds are separate shelves. Darkly romantic M/M, supernatural temptation, and the kind of
             vulnerable intimacy that does not explain itself away.
           </p>
-          <div className="mt-4 border border-gold/30 px-4 py-4" id="whispers">
-            <h3 className="font-display text-xl text-gold">Whispers at Veyloryth</h3>
+          <Link to="/stories/echo" className="mt-4 block border border-gold/30 px-4 py-4" id="whispers">
+            <h3 className="font-display text-xl text-gold">The Echo of the First Touch</h3>
             <p className="mt-2 text-lg leading-relaxed text-cream/80">
-              A charged night in a house that keeps secrets as currency. Three men, one door, a vow at a
-              mirror. Your choices decide whether the tension stays unspoken or becomes a promise the morning
-              has to live with. A choice-driven dark romance.
+              In this M/M interactive story episode, a charged encounter under moonlight tests the boundary
+              between vulnerability and desire. Your choices determine whether the tension remains unspoken
+              or ignites into something darker and more intimate. Played as Whispers at Veyloryth.
             </p>
-          </div>
-          <div className="mt-3 border border-gold/30 px-4 py-4" id="vanishing-road">
-            <h3 className="font-display text-xl text-gold">The Vanishing Road</h3>
+          </Link>
+          <Link to="/stories/shadows" className="mt-3 block border border-gold/30 px-4 py-4" id="vanishing-road">
+            <h3 className="font-display text-xl text-gold">Shadows That Remember</h3>
             <p className="mt-2 text-lg leading-relaxed text-cream/80">
-              A painting removes people and leaves their lives running. One man remembers the lover the city
-              forgot. Every decision leaves an echo that reshapes who is still in the room. An emotionally
-              intense branching story.
+              A supernatural temptation unfolds in a luxurious, shadowed space. One man offers devotion; the
+              other offers surrender. Every decision leaves an echo that reshapes the relationship. Played as
+              The Vanishing Road.
             </p>
-          </div>
+          </Link>
         </section>
 
         <section className="mt-10" id="echo">
@@ -65,9 +66,22 @@ export function Landing({ onEnter }: { onEnter: () => void }) {
         <section className="mt-10" id="episodes">
           <h2 className="font-display text-2xl text-cream">Episodes, Characters, and Living Stories</h2>
           <p className="mt-3 text-lg leading-relaxed text-cream/80">
-            Two nights are open. Whispers at Veyloryth is the romance. The Vanishing Road is the other shelf.
-            They are not the same story, and they do not share a memory.
+            Two nights are open. They do not share a memory. The people in Whispers are linked below.
           </p>
+          <div className="mt-4 flex flex-col gap-2">
+            <Link to="/echoes" className="text-lg text-gold">
+              How choices echo
+            </Link>
+            <Link to="/characters/$id" params={{ id: "seraphine" }} className="text-lg text-cream">
+              Lady Seraphine Vale
+            </Link>
+            <Link to="/characters/$id" params={{ id: "cassian" }} className="text-lg text-cream">
+              Cassian Thorne
+            </Link>
+            <Link to="/characters/$id" params={{ id: "mar" }} className="text-lg text-cream">
+              Marcellus Quinn
+            </Link>
+          </div>
         </section>
 
         <section className="mt-10" id="faq">
@@ -82,18 +96,20 @@ export function Landing({ onEnter }: { onEnter: () => void }) {
           </div>
         </section>
 
-        <button
-          type="button"
-          onClick={onEnter}
-          className="mt-10 min-h-12 w-full border border-gold bg-rose/30 px-4 py-3 font-display text-sm tracking-widest text-cream"
+        <Link
+          to={enterHref}
+          className="mt-10 flex min-h-12 w-full items-center justify-center border border-gold bg-rose/30 px-4 py-3 font-display text-sm tracking-widest text-cream"
         >
           ENTER VEYLORYTH
-        </button>
+        </Link>
         <p className="mt-4 text-center text-lg italic text-cream/60">
           18+ only. The nights you can enter are free.
         </p>
         <p className="mt-6 text-center font-display text-xs leading-relaxed tracking-wide text-cream/40">
-          #MMRomance #DarkRomance #VisualNovel #InteractiveStory #ChoiceBased
+          #MMRomance #DarkRomance #VisualNovel #InteractiveStory #BL #Yaoi #ChoiceBased #IndieGame
+        </p>
+        <p className="mt-2 text-center font-display text-xs leading-relaxed tracking-wide text-cream/35">
+          #DarkRomanceBooks #MMRomanceBooks #VisualNovelGame #InteractiveFiction #Veyloryth
         </p>
       </article>
     </main>
