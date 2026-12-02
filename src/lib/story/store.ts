@@ -31,6 +31,7 @@ type StoryStore = {
   road: RoadSave | null;
   seal: SealSave | null;
   welcomed: boolean;
+  invited: boolean;
   acceptAge: () => void;
   begin: () => void;
   continueTale: () => void;
@@ -51,6 +52,7 @@ type StoryStore = {
   setSeal: (seal: SealSave) => void;
   touchGate: (id: Exclude<GateTouch, null>) => void;
   welcome: () => void;
+  acceptInvite: () => void;
   openNaming: () => void;
   keepName: (id: CallingId) => void;
   setJournal: (open: boolean) => void;
@@ -69,6 +71,7 @@ export const useStory = create<StoryStore>()(
       road: null,
       seal: null,
       welcomed: false,
+      invited: false,
       acceptAge: () => set({ ageOk: true, screen: "house" }),
       begin: () =>
         set({
@@ -144,6 +147,7 @@ export const useStory = create<StoryStore>()(
       setSeal: (seal) => set({ seal, screen: "seal" }),
       touchGate: (id) => set({ gateTouch: id }),
       welcome: () => set({ welcomed: true }),
+      acceptInvite: () => set({ invited: true, welcomed: true }),
       openNaming: () => set({ screen: "name", journalOpen: false }),
       keepName: (id) => set({ named: id }),
       setJournal: (open) => set({ journalOpen: open }),
@@ -161,6 +165,7 @@ export const useStory = create<StoryStore>()(
         road: state.road,
         seal: state.seal,
         welcomed: state.welcomed,
+        invited: state.invited,
       }),
     },
   ),

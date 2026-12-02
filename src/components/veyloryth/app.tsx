@@ -6,6 +6,7 @@ import { Cover } from "./cover";
 import { Ending } from "./ending";
 import { Gate } from "./gate";
 import { House } from "./house";
+import { Invite } from "./invite";
 import { Mirror } from "./mirror";
 import { Naming } from "./naming";
 import { Reader } from "./reader";
@@ -47,6 +48,8 @@ export function StoryApp() {
   const openNaming = useStory((state) => state.openNaming);
   const keepName = useStory((state) => state.keepName);
   const setJournal = useStory((state) => state.setJournal);
+  const invited = useStory((state) => state.invited);
+  const acceptInvite = useStory((state) => state.acceptInvite);
   const passageId = save?.passageId;
   const lily = save?.flags.lily;
 
@@ -66,6 +69,8 @@ export function StoryApp() {
     }
     cueScore(inDiary ? "page" : "velvet");
   }, [ageOk, screen, passageId, lily]);
+
+  if (!invited) return <Invite onEnter={acceptInvite} />;
 
   if (!ageOk) return <Gate onEnter={acceptAge} />;
 

@@ -7,12 +7,12 @@ export const SCORES: Record<
   { src: string; title: string; idle: string; playing: string; paused: string; again: string }
 > = {
   door: {
-    src: "/enter-veyloryth.mp3",
-    title: "Enter Veyloryth",
-    idle: "HEAR THE DOOR",
-    playing: "THE DOOR IS SPEAKING",
-    paused: "THE DOOR WAITS",
-    again: "HEAR IT AGAIN",
+    src: "/silver-key-beneath-the-glass.mp3",
+    title: "Silver Key Beneath the Glass",
+    idle: "HEAR THE KEY",
+    playing: "THE SILVER KEY",
+    paused: "THE KEY WAITS",
+    again: "HEAR THE KEY AGAIN",
   },
   velvet: {
     src: "/velvet-kingdoms.mp3",
