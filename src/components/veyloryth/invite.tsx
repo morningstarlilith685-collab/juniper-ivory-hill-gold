@@ -5,19 +5,26 @@ export function Invite({ onEnter }: { onEnter: () => void }) {
   return (
     <main className="mx-auto min-h-svh w-full max-w-3xl pb-28">
       <img
-        src={publicUrl("/brand/rose-door.jpg")}
-        alt="A black door edged in ancient gold, no handle, only a keyhole."
+        src={publicUrl("/brand/forbidden-door.webp")}
+        alt="A black door standing open on a candlelit library, an ornate gold key in the lock, under a moon."
         className="block h-auto w-full"
       />
       <article className="mx-auto w-full max-w-xl px-5 pt-8">
-        <p className="text-center font-display text-xs tracking-crest text-gold">AFTER MIDNIGHT</p>
+      <img
+        src={publicUrl("/brand/crest-v.png")}
+        alt="A gold V crossed by a key, ringed with dark roses."
+        className="mx-auto mt-6 block h-48 w-48 object-contain"
+      />
+        <p className="mt-6 text-center font-display text-xs tracking-crest text-gold">
+          THE WORLDS REMEMBER WHO OPENED THEM
+        </p>
         <h1 className="mt-3 text-center font-display text-4xl leading-tight text-cream">
           You have been invited to Veyloryth
         </h1>
         <p className="mt-6 text-center text-2xl italic text-cream">“I have been waiting for you.”</p>
         <p className="mt-4 text-center text-lg leading-relaxed text-cream/80">
-          Black wood. Ancient gold. No handle. Only a keyhole. Touch it, and somewhere inside, something
-          remembers that you entered.
+          Black wood. Ancient gold. No handle. Only a keyhole. The song will not start until you touch the door.
+          After midnight, it remembers.
         </p>
         <button
           type="button"

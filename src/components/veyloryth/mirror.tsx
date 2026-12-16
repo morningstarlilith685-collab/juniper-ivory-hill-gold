@@ -9,6 +9,7 @@ import {
   scoreRite,
   type RiteFace,
   type RiteRoute,
+  type RiteWeight,
 } from "@/lib/story/mirror-rite";
 
 export function Mirror({
@@ -25,6 +26,7 @@ export function Mirror({
   const [tiedFaces, setTiedFaces] = useState<RiteFace[]>([]);
   const [openPaths, setOpenPaths] = useState(false);
   const [accepted, setAccepted] = useState(false);
+  const [weight, setWeight] = useState<RiteWeight>("open");
 
   const question = RITE_QUESTIONS[index];
   const picked = picks[index];
@@ -36,6 +38,7 @@ export function Mirror({
     setTiedFaces([]);
     setOpenPaths(false);
     setAccepted(false);
+    setWeight("open");
     setStep("ask");
   }
 
@@ -51,8 +54,8 @@ export function Mirror({
     <main className="mx-auto flex min-h-svh w-full max-w-3xl flex-col pb-28">
       {step === "intro" ? (
         <img
-          src={publicUrl("/brand/obsidian-mirror.png")}
-          alt="An oval obsidian mirror in a gold frame, a key on black marble, the word Veyloryth."
+          src={publicUrl("/brand/living-mirror.gif")}
+          alt="An oval gold mirror beside a gothic window, a candle burning, the moon behind cloud."
           className="block h-auto w-full"
         />
       ) : null}
@@ -143,6 +146,7 @@ export function Mirror({
           <>
             <p className="text-center font-display text-xs tracking-crest text-gold">THE MIRROR SPEAKS</p>
             <h1 className="mt-3 text-center font-display text-4xl text-cream">{face.fantasy}</h1>
+            <p className="mt-2 text-center font-display text-xs tracking-widest text-cream/55">{face.neutral}</p>
             <p className="mt-4 text-center text-2xl italic text-gold">“{face.oracle}”</p>
             <p className="mt-4 text-center text-xl text-cream/80">{face.promise}</p>
             <p className="mt-3 text-center text-lg italic text-cream/55">
@@ -172,7 +176,7 @@ export function Mirror({
                 <button
                   type="button"
                   onClick={() => {
-                    const route = routeOf(face);
+                    const route = routeOf(face, weight);
                     downloadRoute(route);
                     setAccepted(true);
                     onAccept(route);
@@ -184,6 +188,29 @@ export function Mirror({
                     Only this route is kept. The answers are discarded.
                   </span>
                 </button>
+                <fieldset className="border border-gold/25 px-4 py-4">
+                  <legend className="px-2 text-lg text-cream/80">
+                    How should the story hold this promise? You can skip this.
+                  </legend>
+                  <div className="mt-2 flex flex-col gap-2">
+                    {(
+                      [
+                        ["harder", "Lean harder"],
+                        ["light", "Keep it light"],
+                        ["open", "Leave it open"],
+                      ] as const
+                    ).map(([id, label]) => (
+                      <button
+                        key={id}
+                        type="button"
+                        onClick={() => setWeight(id)}
+                        className={`min-h-12 border px-4 py-3 text-left text-xl ${weight === id ? "border-gold bg-rose/20 text-cream" : "border-gold/30 text-cream/80"}`}
+                      >
+                        {label}
+                      </button>
+                    ))}
+                  </div>
+                </fieldset>
                 <button
                   type="button"
                   onClick={() => setOpenPaths((open) => !open)}

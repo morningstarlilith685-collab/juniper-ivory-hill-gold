@@ -1,0 +1,288 @@
+{
+  "version": "1.0",
+  "archetypes": [
+    {
+      "name": "Oathscarred",
+      "value": "Justice",
+      "symbol": "⚖",
+      "protective": "The Last Vow",
+      "shadow": "The Red Reckoning",
+      "reflection": "A promise is not a chain. Choose what justice must protect.",
+      "route": "A door marked by a broken oath opens. A witness asks you to decide what should happen next.",
+      "trial": "What should become of someone who breaks a sacred promise?",
+      "protectiveChoice": "Protect those affected and demand repair.",
+      "shadowChoice": "Seek punishment even if repair is possible.",
+      "id": 0
+    },
+    {
+      "name": "Hushborn",
+      "value": "Voice",
+      "symbol": "✧",
+      "protective": "The Unsealed",
+      "shadow": "The Throatkeepers",
+      "reflection": "Your voice can make room for others, or become the only voice allowed.",
+      "route": "The room of forbidden testimony opens. Someone has hidden a message in its walls.",
+      "trial": "You discover a dangerous secret. What do you do with it?",
+      "protectiveChoice": "Give those involved a safe way to speak.",
+      "shadowChoice": "Keep control of who is allowed to tell it.",
+      "id": 1
+    },
+    {
+      "name": "Emberveined",
+      "value": "Agency",
+      "symbol": "♨",
+      "protective": "The Tempered Flame",
+      "shadow": "The Cinder Court",
+      "reflection": "Your fire can warm a refuge or consume everything around it.",
+      "route": "The forge of embers opens. A guardian offers you a flame that answers your command.",
+      "trial": "A flame can destroy a barrier, but may consume the room. What do you choose?",
+      "protectiveChoice": "Use only the force needed to open a safe passage.",
+      "shadowChoice": "Burn the barrier regardless of what else is lost.",
+      "id": 2
+    },
+    {
+      "name": "Tomorrowless",
+      "value": "Purpose",
+      "symbol": "☀",
+      "protective": "The Dawnmakers",
+      "shadow": "The Last Dusk",
+      "reflection": "Even a small dawn can be chosen. Hope need not be a promise.",
+      "route": "The garden of unfinished tomorrows opens. A single seed waits beneath a glass bell.",
+      "trial": "A village has stopped believing tomorrow can improve. What do you offer?",
+      "protectiveChoice": "A small achievable reason to try again.",
+      "shadowChoice": "End their hopes so they cannot be disappointed.",
+      "id": 3
+    },
+    {
+      "name": "Thorncrowned",
+      "value": "Dignity",
+      "symbol": "❦",
+      "protective": "The Briar Kin",
+      "shadow": "The Scorn Ascendant",
+      "reflection": "A sanctuary need not reproduce the cruelty outside its gates.",
+      "route": "The sanctuary of thorns opens. Its keeper asks whom you would invite inside.",
+      "trial": "A council that once excluded you offers you its throne. What do you do?",
+      "protectiveChoice": "Change its rules so no one is denied dignity.",
+      "shadowChoice": "Reserve its privileges for those who once stood with me.",
+      "id": 4
+    },
+    {
+      "name": "Fracturebound",
+      "value": "Restoration",
+      "symbol": "◇",
+      "protective": "The Gentle Forge",
+      "shadow": "The Flawless Hand",
+      "reflection": "Restoration can honor what remains, rather than erase what came before.",
+      "route": "The workshop of fractured things opens. A damaged relic still holds a light.",
+      "trial": "A damaged masterpiece can be repaired or remade. What do you choose?",
+      "protectiveChoice": "Keep its history visible while restoring its use.",
+      "shadowChoice": "Replace every imperfection, even its original character.",
+      "id": 5
+    },
+    {
+      "name": "Unremembered",
+      "value": "Remembrance",
+      "symbol": "☾",
+      "protective": "The Namekeepers",
+      "shadow": "The Erasure Saints",
+      "reflection": "Memory can preserve a name without deciding who deserves to exist.",
+      "route": "The archive of forgotten names opens. One blank page waits for your decision.",
+      "trial": "An archive has space for one more record. How do you decide?",
+      "protectiveChoice": "Preserve a neglected story without erasing another.",
+      "shadowChoice": "Remove the record of someone I believe never deserved remembrance.",
+      "id": 6
+    },
+    {
+      "name": "Compassless",
+      "value": "Direction",
+      "symbol": "✥",
+      "protective": "The Lanternbound",
+      "shadow": "The Shepherds of Nowhere",
+      "reflection": "A lantern can illuminate a path without choosing another traveler’s destination.",
+      "route": "The crossroads opens. Eight roads lead into the dark, and a lantern waits.",
+      "trial": "A traveler asks you to choose their future for them. What do you do?",
+      "protectiveChoice": "Show possible roads and let them choose.",
+      "shadowChoice": "Choose their road and insist they follow it.",
+      "id": 7
+    }
+  ],
+  "questions": [
+    {
+      "title": "The Gift",
+      "prompt": "A sealed door offers one gift. You may keep it, or use it for someone else. What draws your hand?",
+      "options": [
+        {
+          "archetype": 0,
+          "text": "The power to hold a broken promise to account."
+        },
+        {
+          "archetype": 1,
+          "text": "A voice that can reach even those no one hears."
+        },
+        {
+          "archetype": 2,
+          "text": "The strength to act when nobody else will."
+        },
+        {
+          "archetype": 3,
+          "text": "A reason to believe in a future not yet written."
+        }
+      ]
+    },
+    {
+      "title": "The Forgotten Gallery",
+      "prompt": "Four paintings wait in a room where nothing has a name. You can restore only one tonight.",
+      "options": [
+        {
+          "archetype": 4,
+          "text": "A portrait of a person denied a place at the table."
+        },
+        {
+          "archetype": 5,
+          "text": "A shattered painting whose hidden colors still survive."
+        },
+        {
+          "archetype": 6,
+          "text": "A family portrait that everyone has forgotten."
+        },
+        {
+          "archetype": 7,
+          "text": "A map leading a wanderer toward a place of their choosing."
+        }
+      ]
+    },
+    {
+      "title": "The Empty Throne",
+      "prompt": "A kingdom has offered you its crown. What is the first change you would make?",
+      "options": [
+        {
+          "archetype": 0,
+          "text": "Create a fair way to challenge abuses of power."
+        },
+        {
+          "archetype": 4,
+          "text": "Open its gates to people once excluded."
+        },
+        {
+          "archetype": 1,
+          "text": "Let silenced citizens tell their own stories."
+        },
+        {
+          "archetype": 6,
+          "text": "Remember the ordinary people who built it."
+        }
+      ]
+    },
+    {
+      "title": "The Unlived Life",
+      "prompt": "A strange book shows four futures you could lose. Which would you fight hardest to keep?",
+      "options": [
+        {
+          "archetype": 2,
+          "text": "A life in which I can make my own decisions."
+        },
+        {
+          "archetype": 3,
+          "text": "A life with something meaningful still ahead."
+        },
+        {
+          "archetype": 5,
+          "text": "A life where I am free to rebuild after a mistake."
+        },
+        {
+          "archetype": 7,
+          "text": "A life where I discover a direction that feels like mine."
+        }
+      ]
+    },
+    {
+      "title": "The Broken Promise",
+      "prompt": "An ally betrays the trust of your fictional character. What matters most before you take another step?",
+      "options": [
+        {
+          "archetype": 0,
+          "text": "Accountability for the promise they broke."
+        },
+        {
+          "archetype": 2,
+          "text": "Regaining control over my own next move."
+        },
+        {
+          "archetype": 4,
+          "text": "Refusing to accept a loss of dignity."
+        },
+        {
+          "archetype": 5,
+          "text": "Making something worth keeping from what remains."
+        }
+      ]
+    },
+    {
+      "title": "The Letter",
+      "prompt": "Someone writes to you after visiting a world you helped create. Which line would mean most?",
+      "options": [
+        {
+          "archetype": 1,
+          "text": "I finally found the courage to speak."
+        },
+        {
+          "archetype": 3,
+          "text": "I found a reason to look toward tomorrow."
+        },
+        {
+          "archetype": 6,
+          "text": "I finally felt that my existence mattered."
+        },
+        {
+          "archetype": 7,
+          "text": "I found a path I could choose for myself."
+        }
+      ]
+    },
+    {
+      "title": "The Price",
+      "prompt": "The Mirror offers you a great reward, but asks you to surrender something important. Which would you protect?",
+      "options": [
+        {
+          "archetype": 0,
+          "text": "My ability to seek fairness when wronged."
+        },
+        {
+          "archetype": 3,
+          "text": "My ability to imagine a meaningful future."
+        },
+        {
+          "archetype": 4,
+          "text": "My right to respect myself and others."
+        },
+        {
+          "archetype": 7,
+          "text": "My freedom to choose where I go next."
+        }
+      ]
+    },
+    {
+      "title": "The Last Door",
+      "prompt": "Four doors are closing. You can hold only one open. What do you choose to preserve?",
+      "options": [
+        {
+          "archetype": 1,
+          "text": "A place where difficult truths can be spoken."
+        },
+        {
+          "archetype": 2,
+          "text": "A place where people can act without being controlled."
+        },
+        {
+          "archetype": 5,
+          "text": "A place where people can begin again."
+        },
+        {
+          "archetype": 6,
+          "text": "A place where nobody’s story is treated as disposable."
+        }
+      ]
+    }
+  ],
+  "note": "Fictional choice paths, not a psychological assessment. Faction names are proposed lore."
+}

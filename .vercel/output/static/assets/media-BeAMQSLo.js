@@ -1,0 +1,1 @@
+import{p as e}from"./index-BSPntPDn.js";function t(t){if(typeof window>`u`)return t;let n=e(window.location.hostname,window.location.pathname);return n?`${n}${t}`:t}export{t};

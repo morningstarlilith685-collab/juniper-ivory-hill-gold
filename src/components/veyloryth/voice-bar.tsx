@@ -11,8 +11,8 @@ function clock(seconds: number): string {
 
 export function VoiceBar() {
   const [voice, setVoice] = useState<VoiceSnap>({
-    score: "door",
-    next: "velvet",
+    score: "enter",
+    next: "key",
     playing: false,
     ended: false,
     current: 0,

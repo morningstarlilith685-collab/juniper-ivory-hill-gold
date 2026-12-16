@@ -1,8 +1,132 @@
 import { i as __toESM } from "../_runtime.mjs";
-import { K as require_react, _ as createFileRoute, b as require_jsx_runtime, d as Scripts, f as HeadContent, g as lazyRouteComponent, h as Outlet, m as createRouter, v as createRootRoute, y as useRouter } from "../_libs/@tanstack/react-router+[...].mjs";
+import { J as require_react, _ as createFileRoute, b as useRouter, d as Scripts, f as HeadContent, g as lazyRouteComponent, h as Outlet, m as createRouter, q as notFound, v as createRootRoute, x as require_jsx_runtime } from "../_libs/@tanstack/react-router+[...].mjs";
 import { r as TriangleAlert } from "../_libs/lucide-react.mjs";
 import { a as union, i as string, n as number, r as object, t as literal } from "../_libs/zod.mjs";
-//#region node_modules/.nitro/vite/services/ssr/assets/router-C519A0vy.js
+//#region node_modules/.nitro/vite/services/ssr/assets/types-_wGoChJc.js
+var STATS = [
+	"trust",
+	"desire",
+	"loyalty",
+	"fear"
+];
+var CAST = {
+	seraphine: {
+		name: "Lady Seraphine Vale",
+		title: "Locks the door from her side",
+		line: "Warmth, worn like a decision. The city once kept a name she loved and left her only the handwriting.",
+		want: "One true secret, kept where no invoice can reach it.",
+		subject: "She",
+		object: "her"
+	},
+	cassian: {
+		name: "Cassian Thorne",
+		title: "Archivist of what he stole",
+		line: "Ink to the wrist. He numbered your past, hid the page, and has not been brave enough to open the drawer.",
+		want: "To stop being the only one who knows he signed the margin.",
+		subject: "He",
+		object: "him"
+	},
+	mar: {
+		name: "Marcellus Quinn",
+		title: "Sent to deliver you unnamed",
+		line: "He laughs first. The knife arrives as a compliment, and the laugh is starting to mean what he was not paid for.",
+		want: "One night he can mean, even though the court is paying him not to.",
+		subject: "He",
+		object: "him"
+	}
+};
+var NIGHT_STEPS = [
+	"door",
+	"greeting",
+	"whisper",
+	"second",
+	"bargain",
+	"night",
+	"dawn",
+	"threshold",
+	"archive",
+	"entry",
+	"entry-hand",
+	"entry-after",
+	"entry-revise",
+	"leyveil",
+	"eclipse",
+	"ember",
+	"vow",
+	"chronicle",
+	"gulf",
+	"paradise",
+	"trench",
+	"margin"
+];
+function emptyBonds() {
+	const zero = {
+		trust: 0,
+		desire: 0,
+		loyalty: 0,
+		fear: 0
+	};
+	return {
+		seraphine: { ...zero },
+		cassian: { ...zero },
+		mar: { ...zero }
+	};
+}
+function freshSave() {
+	return {
+		passageId: "door",
+		flags: {},
+		bonds: emptyBonds(),
+		echoes: [],
+		met: [],
+		history: [],
+		finished: false
+	};
+}
+function clamp(n) {
+	return Math.max(0, Math.min(10, n));
+}
+function shift(bonds, id, delta) {
+	const current = bonds[id];
+	const next = { ...current };
+	for (const stat of STATS) {
+		if (delta[stat] == null) continue;
+		next[stat] = clamp(current[stat] + (delta[stat] ?? 0));
+	}
+	return {
+		...bonds,
+		[id]: next
+	};
+}
+function primaryOf(arrival) {
+	if (arrival === "received") return "seraphine";
+	if (arrival === "uninvited") return "cassian";
+	if (arrival === "named") return "mar";
+	return null;
+}
+var THIRD = {
+	seraphine: "mar",
+	cassian: "seraphine",
+	mar: "cassian"
+};
+function secondOf(flags) {
+	const primary = primaryOf(flags.arrival);
+	if (!primary || !flags.memory) return null;
+	const want = {
+		seeker: "cassian",
+		warded: "seraphine",
+		asked: "mar"
+	}[flags.memory];
+	if (want !== primary) return want;
+	return THIRD[primary];
+}
+function progressOf(id) {
+	const index = NIGHT_STEPS.indexOf(id);
+	if (index < 0) return 0;
+	return (index + 1) / NIGHT_STEPS.length;
+}
+//#endregion
+//#region node_modules/.nitro/vite/services/ssr/assets/router-DeWqBRWj.js
 var import_react = /* @__PURE__ */ __toESM(require_react());
 var import_jsx_runtime = require_jsx_runtime();
 var __defProp = Object.defineProperty;
@@ -340,9 +464,10 @@ function PreviewHostBridge() {
 	}, [router]);
 	return null;
 }
-var styles_default = "/assets/styles-BN4ku-fm.css";
-var APP_NAME = "Veyloryth";
-var Route$1 = createRootRoute({
+var styles_default = "/assets/styles-DDNdYoW3.css";
+var TITLE$3 = "Veyloryth: Cinematic M/M Interactive Stories & Dark Romance";
+var DESCRIPTION$3 = "Step into Veyloryth — choice-driven M/M interactive stories of dark romance, sensual tension, and emotional intensity. Your decisions leave echoes.";
+var Route$6 = createRootRoute({
 	head: () => ({
 		meta: [
 			{ charSet: "utf-8" },
@@ -350,7 +475,11 @@ var Route$1 = createRootRoute({
 				name: "viewport",
 				content: "width=device-width, initial-scale=1"
 			},
-			{ title: APP_NAME },
+			{ title: TITLE$3 },
+			{
+				name: "description",
+				content: DESCRIPTION$3
+			},
 			{
 				name: "theme-color",
 				content: "#0c0a09"
@@ -400,13 +529,180 @@ var Route$1 = createRootRoute({
 		] })]
 	})
 });
-var $$splitComponentImporter = () => import("./routes-DN8mqrAP.mjs");
-var rootRouteChildren = { IndexRoute: createFileRoute("/")({ component: lazyRouteComponent($$splitComponentImporter, "component") }).update({
-	id: "/",
-	path: "/",
-	getParentRoute: () => Route$1
-}) };
-var routeTree = Route$1._addFileChildren(rootRouteChildren)._addFileTypes();
+var $$splitComponentImporter$5 = () => import("./routes-ForW-O-k.mjs");
+var Route$5 = createFileRoute("/")({ component: lazyRouteComponent($$splitComponentImporter$5, "component") });
+var PAGE_TITLE = "Veyloryth: Cinematic M/M Interactive Stories & Dark Romance";
+var PAGE_DESCRIPTION = "Step into Veyloryth — choice-driven M/M interactive stories of dark romance, sensual tension, and emotional intensity. Your decisions leave echoes.";
+var FAQS = [
+	{
+		q: "What is the best way to describe Veyloryth?",
+		a: "Veyloryth is a dark romance interactive story: cinematic M/M fiction where a choice changes what the house remembers. It is a visual novel in feeling, and a branching story in structure."
+	},
+	{
+		q: "Is Veyloryth an M/M visual novel?",
+		a: "Yes. The open nights are choice-based M/M narratives. Some readers look for this as BL or yaoi. The house itself says M/M, dark romance, and interactive fiction."
+	},
+	{
+		q: "Do choices matter, or is it only flavor text?",
+		a: "Choices are specific acts. The night keeps them as echoes: who you protected, what you told, what you refused. It does not grade your personality."
+	},
+	{
+		q: "What is a good dark romance interactive story with emotional depth?",
+		a: "Veyloryth is a cinematic M/M interactive story: dark romance, sensual tension, and choices that leave echoes. It is closer to a visual novel than a puzzle, and the open nights are free."
+	},
+	{
+		q: "Is Veyloryth free, and who is it for?",
+		a: "The nights you can enter are free. Veyloryth is an 18+ experience. Nothing is sold to unlock the decent ending, and scenes are not interrupted by advertisements."
+	}
+];
+var $$splitComponentImporter$4 = () => import("./discover-B-pDAs1V.mjs");
+var Route$4 = createFileRoute("/discover")({
+	head: () => ({ meta: [
+		{ title: PAGE_TITLE },
+		{
+			name: "description",
+			content: PAGE_DESCRIPTION
+		},
+		{
+			property: "og:title",
+			content: PAGE_TITLE
+		},
+		{
+			property: "og:description",
+			content: PAGE_DESCRIPTION
+		}
+	] }),
+	component: lazyRouteComponent($$splitComponentImporter$4, "component")
+});
+var DESCRIPTION$2 = "In Veyloryth, a choice becomes an echo. The house remembers who you protected, what you told, and what you refused. You may choose differently next time.";
+var $$splitComponentImporter$3 = () => import("./echoes-CqlilKsM.mjs");
+var TITLE$2 = "How Choices Echo — Veyloryth";
+var Route$3 = createFileRoute("/echoes")({
+	head: () => ({ meta: [
+		{ title: TITLE$2 },
+		{
+			name: "description",
+			content: DESCRIPTION$2
+		},
+		{
+			property: "og:title",
+			content: TITLE$2
+		},
+		{
+			property: "og:description",
+			content: DESCRIPTION$2
+		}
+	] }),
+	component: lazyRouteComponent($$splitComponentImporter$3, "component")
+});
+var $$splitComponentImporter$2 = () => import("./characters._id-CPnzZE--.mjs");
+var IDS = [
+	"seraphine",
+	"cassian",
+	"mar"
+];
+var Route$2 = createFileRoute("/characters/$id")({
+	loader: ({ params }) => {
+		if (!IDS.includes(params.id)) throw notFound();
+		return { id: params.id };
+	},
+	head: ({ loaderData }) => {
+		const person = loaderData ? CAST[loaderData.id] : null;
+		const title = person ? `${person.name} — Veyloryth` : "Veyloryth";
+		const description = person ? `${person.name}. ${person.line} ${person.want}` : "A character in Veyloryth.";
+		return { meta: [
+			{ title },
+			{
+				name: "description",
+				content: description
+			},
+			{
+				property: "og:title",
+				content: title
+			},
+			{
+				property: "og:description",
+				content: description
+			}
+		] };
+	},
+	component: lazyRouteComponent($$splitComponentImporter$2, "component")
+});
+var DESCRIPTION$1 = "In this M/M interactive story episode, a charged encounter under moonlight tests the boundary between vulnerability and desire. Your choices determine whether the tension remains unspoken or ignites into something darker and more intimate.";
+var $$splitComponentImporter$1 = () => import("./stories.echo-CNTR3Z4p.mjs");
+var TITLE$1 = "The Echo of the First Touch — Veyloryth";
+var Route$1 = createFileRoute("/stories/echo")({
+	head: () => ({ meta: [
+		{ title: TITLE$1 },
+		{
+			name: "description",
+			content: DESCRIPTION$1
+		},
+		{
+			property: "og:title",
+			content: TITLE$1
+		},
+		{
+			property: "og:description",
+			content: DESCRIPTION$1
+		}
+	] }),
+	component: lazyRouteComponent($$splitComponentImporter$1, "component")
+});
+var DESCRIPTION = "A supernatural temptation unfolds in a luxurious, shadowed space. One man offers devotion; the other offers surrender. Every decision leaves an echo that reshapes the relationship.";
+var $$splitComponentImporter = () => import("./stories.shadows-C8eUuXBa.mjs");
+var TITLE = "Shadows That Remember — Veyloryth";
+var Route = createFileRoute("/stories/shadows")({
+	head: () => ({ meta: [
+		{ title: TITLE },
+		{
+			name: "description",
+			content: DESCRIPTION
+		},
+		{
+			property: "og:title",
+			content: TITLE
+		},
+		{
+			property: "og:description",
+			content: DESCRIPTION
+		}
+	] }),
+	component: lazyRouteComponent($$splitComponentImporter, "component")
+});
+var rootRouteChildren = {
+	IndexRoute: Route$5.update({
+		id: "/",
+		path: "/",
+		getParentRoute: () => Route$6
+	}),
+	DiscoverRoute: Route$4.update({
+		id: "/discover",
+		path: "/discover",
+		getParentRoute: () => Route$6
+	}),
+	EchoesRoute: Route$3.update({
+		id: "/echoes",
+		path: "/echoes",
+		getParentRoute: () => Route$6
+	}),
+	CharactersIdRoute: Route$2.update({
+		id: "/characters/$id",
+		path: "/characters/$id",
+		getParentRoute: () => Route$6
+	}),
+	StoriesEchoRoute: Route$1.update({
+		id: "/stories/echo",
+		path: "/stories/echo",
+		getParentRoute: () => Route$6
+	}),
+	StoriesShadowsRoute: Route.update({
+		id: "/stories/shadows",
+		path: "/stories/shadows",
+		getParentRoute: () => Route$6
+	})
+};
+var routeTree = Route$6._addFileChildren(rootRouteChildren)._addFileTypes();
 var router_exports = /* @__PURE__ */ __exportAll({ getRouter: () => getRouter });
 function getRouter() {
 	return createRouter({
@@ -416,4 +712,4 @@ function getRouter() {
 	});
 }
 //#endregion
-export { previewPathPrefix as n, router_exports as t };
+export { DESCRIPTION$2 as a, CAST as c, primaryOf as d, progressOf as f, Route$2 as i, STATS as l, shift as m, DESCRIPTION as n, FAQS as o, secondOf as p, DESCRIPTION$1 as r, previewPathPrefix as s, router_exports as t, freshSave as u };

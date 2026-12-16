@@ -1,16 +1,24 @@
 import { publicUrl } from "./media";
 
-export type ScoreId = "door" | "velvet" | "page";
+export type ScoreId = "enter" | "key" | "velvet" | "page" | "door";
 
 export const SCORES: Record<
   ScoreId,
   { src: string; title: string; idle: string; playing: string; paused: string; again: string }
 > = {
-  door: {
-    src: "/silver-key-beneath-the-glass.mp3",
-    title: "Silver Key Beneath the Glass",
-    idle: "HEAR THE KEY",
-    playing: "THE SILVER KEY",
+  enter: {
+    src: "/veyloryth-lullaby.mp3",
+    title: "Come to Veyloryth",
+    idle: "HEAR THE LULLABY",
+    playing: "THE LULLABY",
+    paused: "THE LULLABY WAITS",
+    again: "HEAR THE LULLABY AGAIN",
+  },
+  key: {
+    src: "/you-become-the-key.mp3",
+    title: "You Become the Key",
+    idle: "YOU BECOME THE KEY",
+    playing: "YOU BECOME THE KEY",
     paused: "THE KEY WAITS",
     again: "HEAR THE KEY AGAIN",
   },
@@ -30,9 +38,17 @@ export const SCORES: Record<
     paused: "THE PAGE WAITS",
     again: "HEAR THE PAGE AGAIN",
   },
+  door: {
+    src: "/silver-key-beneath-the-glass.mp3",
+    title: "Silver Key Beneath the Glass",
+    idle: "HEAR THE SILVER KEY",
+    playing: "THE SILVER KEY",
+    paused: "THE SILVER KEY WAITS",
+    again: "HEAR THE SILVER KEY AGAIN",
+  },
 };
 
-const ORDER: ScoreId[] = ["door", "velvet", "page"];
+const ORDER: ScoreId[] = ["enter", "key", "velvet", "page", "door"];
 
 export type VoiceSnap = {
   score: ScoreId;
@@ -46,8 +62,8 @@ export type VoiceSnap = {
 type Listener = (snap: VoiceSnap) => void;
 
 let audio: HTMLAudioElement | null = null;
-let active: ScoreId = "door";
-let suggested: ScoreId = "door";
+let active: ScoreId = "enter";
+let suggested: ScoreId = "enter";
 let pinned = false;
 let wants = false;
 const listeners = new Set<Listener>();
@@ -59,7 +75,7 @@ function playingNow(): boolean {
 function snap(): VoiceSnap {
   const a = audio;
   const duration = a && Number.isFinite(a.duration) ? a.duration : 0;
-  const next = ORDER[(ORDER.indexOf(active) + 1) % ORDER.length] ?? "velvet";
+  const next = ORDER[(ORDER.indexOf(active) + 1) % ORDER.length] ?? "key";
   return {
     score: active,
     next,
@@ -158,7 +174,7 @@ export function toggleVoice() {
 export function cycleScore() {
   if (typeof window === "undefined") return;
   const from = active;
-  const next = ORDER[(ORDER.indexOf(from) + 1) % ORDER.length] ?? "velvet";
+  const next = ORDER[(ORDER.indexOf(from) + 1) % ORDER.length] ?? "key";
   pinned = true;
   suggested = next;
   const resume = playingNow() || wants;

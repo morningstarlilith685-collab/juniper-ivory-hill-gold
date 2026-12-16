@@ -13,9 +13,29 @@ import { Reader } from "./reader";
 import { Road } from "./road";
 import { freshRoad } from "@/lib/unwritten/vanishing";
 import { Seal } from "./seal";
+import { ValueMirror } from "./value-mirror";
 import { VoiceBar } from "./voice-bar";
+import { GlassChamber } from "./glass";
+import { freshGlass, glassHouseLine } from "@/lib/story/glass";
+import { NAMES, VEILED, type CallingId } from "@/lib/story/naming";
+import { VALUE_ARCHETYPES } from "@/lib/story/value-mirror";
+import { Worlds } from "./worlds";
+import { Testament } from "./testament";
+import { Origins } from "./origins";
+import { freshWorlds } from "@/lib/story/worlds";
+import { freshOrigins } from "@/lib/story/origins";
 
 const DIARY = new Set(["chronicle", "gulf", "paradise", "trench", "margin"]);
+
+function hungerLine(valueName: string | null, named: CallingId | null): string | null {
+  if (valueName) {
+    const face = VALUE_ARCHETYPES.find((item) => item.name === valueName);
+    if (face) return face.hunger;
+  }
+  if (named === "veiled") return VEILED.hunger;
+  if (named) return NAMES[named].hunger;
+  return null;
+}
 
 export function StoryApp() {
   const ageOk = useStory((state) => state.ageOk);
@@ -44,12 +64,30 @@ export function StoryApp() {
   const seal = useStory((state) => state.seal);
   const openSeal = useStory((state) => state.openSeal);
   const setSeal = useStory((state) => state.setSeal);
+  const worlds = useStory((state) => state.worlds);
+  const openWorlds = useStory((state) => state.openWorlds);
+  const setWorlds = useStory((state) => state.setWorlds);
+  const valueRoute = useStory((state) => state.valueRoute);
+  const openValues = useStory((state) => state.openValues);
+  const acceptValue = useStory((state) => state.acceptValue);
   const named = useStory((state) => state.named);
   const openNaming = useStory((state) => state.openNaming);
   const keepName = useStory((state) => state.keepName);
   const setJournal = useStory((state) => state.setJournal);
+  const glass = useStory((state) => state.glass);
+  const openGlass = useStory((state) => state.openGlass);
+  const setGlass = useStory((state) => state.setGlass);
   const invited = useStory((state) => state.invited);
   const acceptInvite = useStory((state) => state.acceptInvite);
+  const openTestament = useStory((state) => state.openTestament);
+  const setTestament = useStory((state) => state.setTestament);
+  const testament = useStory((state) => state.testament);
+  const origins = useStory((state) => state.origins);
+  const openOrigins = useStory((state) => state.openOrigins);
+  const touchOrigin = useStory((state) => state.touchOrigin);
+  const revealOrigin = useStory((state) => state.revealOrigin);
+  const setHeir = useStory((state) => state.setHeir);
+  const hearVeiled = useStory((state) => state.hearVeiled);
   const passageId = save?.passageId;
   const lily = save?.flags.lily;
 
@@ -59,20 +97,42 @@ export function StoryApp() {
 
   useEffect(() => {
     const inDiary = Boolean(lily) || (passageId ? DIARY.has(passageId) : false);
+    if (screen === "glass") {
+      cueScore("door");
+      return;
+    }
     if (screen === "road" || screen === "seal") {
       cueScore("page");
       return;
     }
     if (!ageOk || (screen !== "read" && screen !== "end")) {
-      cueScore("door");
+      cueScore("enter");
       return;
     }
     cueScore(inDiary ? "page" : "velvet");
   }, [ageOk, screen, passageId, lily]);
 
-  if (!invited) return <Invite onEnter={acceptInvite} />;
+  if (!invited) {
+    return (
+      <>
+        <VoiceBar />
+        <div className="pt-14">
+          <Invite onEnter={acceptInvite} />
+        </div>
+      </>
+    );
+  }
 
-  if (!ageOk) return <Gate onEnter={acceptAge} />;
+  if (!ageOk) {
+    return (
+      <>
+        <VoiceBar />
+        <div className="pt-14">
+          <Gate onEnter={acceptAge} />
+        </div>
+      </>
+    );
+  }
 
   if (screen === "house") {
     return (
@@ -90,7 +150,57 @@ export function StoryApp() {
             onRoad={openRoad}
             sealNote={seal ? (sealChoice(seal)?.consequence ?? null) : null}
             onSeal={openSeal}
+            worldsKept={Object.values(worlds?.chosen ?? {}).filter(Boolean).length}
+            onWorlds={openWorlds}
+            valueNote={
+              valueRoute
+                ? `${valueRoute.name} · ${valueRoute.faction}. ${valueRoute.reflection}`
+                : null
+            }
+            onValues={openValues}
+            glassNote={glassHouseLine(glass)}
+            onGlass={openGlass}
+            testamentNote={
+              testament === "walk"
+                ? "You walked the corridor with them."
+                : testament === "margin"
+                  ? "You stayed with the margin."
+                  : testament === "glass"
+                    ? "You looked in the mirror."
+                    : null
+            }
+            onTestament={openTestament}
+            onOrigins={openOrigins}
           />
+        </div>
+      </>
+    );
+  }
+
+  if (screen === "origins") {
+    return (
+      <>
+        <VoiceBar />
+        <div className="pt-14">
+          <Origins
+            memory={origins ?? freshOrigins()}
+            onOpen={touchOrigin}
+            onSecret={revealOrigin}
+            onHeir={setHeir}
+            onVeiled={hearVeiled}
+            onHouse={toHouse}
+          />
+        </div>
+      </>
+    );
+  }
+
+  if (screen === "testament") {
+    return (
+      <>
+        <VoiceBar />
+        <div className="pt-14">
+          <Testament kept={testament} onChoose={setTestament} onHouse={toHouse} />
         </div>
       </>
     );
@@ -102,6 +212,44 @@ export function StoryApp() {
         <VoiceBar />
         <div className="pt-14">
           <Mirror onAccept={acceptMirror} onPass={toHouse} />
+        </div>
+      </>
+    );
+  }
+
+  if (screen === "values") {
+    return (
+      <>
+        <VoiceBar />
+        <div className="pt-14">
+          <ValueMirror onAccept={acceptValue} onHouse={toHouse} />
+        </div>
+      </>
+    );
+  }
+
+  if (screen === "glass") {
+    return (
+      <>
+        <VoiceBar />
+        <div className="pt-14">
+          <GlassChamber
+            save={glass ?? freshGlass()}
+            hunger={hungerLine(valueRoute?.name ?? null, named)}
+            onChange={setGlass}
+            onHouse={toHouse}
+          />
+        </div>
+      </>
+    );
+  }
+
+  if (screen === "worlds") {
+    return (
+      <>
+        <VoiceBar />
+        <div className="pt-14">
+          <Worlds save={worlds ?? freshWorlds()} onChange={setWorlds} onHouse={toHouse} />
         </div>
       </>
     );

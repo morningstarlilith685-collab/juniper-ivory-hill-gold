@@ -112,6 +112,7 @@ export const CAST: Record<
     want: string;
     subject: string;
     object: string;
+    portrait: string;
   }
 > = {
   seraphine: {
@@ -121,6 +122,7 @@ export const CAST: Record<
     want: "One true secret, kept where no invoice can reach it.",
     subject: "She",
     object: "her",
+    portrait: "/cast/a0.webp",
   },
   cassian: {
     name: "Cassian Thorne",
@@ -129,6 +131,7 @@ export const CAST: Record<
     want: "To stop being the only one who knows he signed the margin.",
     subject: "He",
     object: "him",
+    portrait: "/cast/a1.webp",
   },
   mar: {
     name: "Marcellus Quinn",
@@ -137,6 +140,7 @@ export const CAST: Record<
     want: "One night he can mean, even though the court is paying him not to.",
     subject: "He",
     object: "him",
+    portrait: "/cast/a3.webp",
   },
 };
 

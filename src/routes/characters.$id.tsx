@@ -1,4 +1,5 @@
 import { createFileRoute, Link, notFound } from "@tanstack/react-router";
+import { publicUrl } from "@/lib/story/media";
 import { CAST, type CharacterId } from "@/lib/story/types";
 
 const IDS = ["seraphine", "cassian", "mar"] as const;
@@ -31,7 +32,12 @@ function CharacterPage() {
   const person = CAST[id];
   return (
     <main className="mx-auto min-h-svh w-full max-w-xl px-5 py-12">
-      <p className="font-display text-xs tracking-crest text-gold">WHISPERS AT VEYLORYTH</p>
+      <img
+        src={publicUrl(person.portrait)}
+        alt=""
+        className="aspect-[3/4] w-full object-cover object-top"
+      />
+      <p className="mt-8 font-display text-xs tracking-crest text-gold">WHISPERS AT VEYLORYTH</p>
       <h1 className="mt-3 font-display text-4xl text-cream">{person.name}</h1>
       <p className="mt-3 text-xl italic text-rose">{person.title}</p>
       <p className="mt-6 text-xl leading-relaxed text-cream/90">{person.line}</p>

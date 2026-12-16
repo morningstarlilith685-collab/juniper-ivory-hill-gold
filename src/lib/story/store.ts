@@ -7,8 +7,13 @@ import { freshSave, type Save } from "./types";
 import { freshRoad, type RoadSave } from "@/lib/unwritten/vanishing";
 import { freshSeal, type SealSave } from "./seal";
 import type { RiteRoute } from "./mirror-rite";
+import { freshWorlds, type WorldsSave } from "./worlds";
+import type { ValueRoute } from "./value-mirror";
+import { freshGlass, type GlassSave } from "./glass";
+import { freshOrigins, type HeirReply, type OriginMemory } from "./origins";
 
-type Screen = "gate" | "house" | "cover" | "read" | "end" | "name" | "mirror" | "road" | "seal";
+type Screen = "gate" | "house" | "cover" | "read" | "end" | "name" | "mirror" | "road" | "seal" | "worlds" | "values" | "glass" | "testament" | "origins";
+export type TestamentChoice = "walk" | "margin" | "glass";
 export type MirrorPath = RiteRoute | "emberveined" | "unwritten" | null;
 export type GateTouch = "key" | "rose" | "moon" | null;
 
@@ -30,8 +35,13 @@ type StoryStore = {
   gateTouch: GateTouch;
   road: RoadSave | null;
   seal: SealSave | null;
+  worlds: WorldsSave;
+  valueRoute: ValueRoute | null;
+  glass: GlassSave | null;
   welcomed: boolean;
   invited: boolean;
+  testament: TestamentChoice | null;
+  origins: OriginMemory;
   acceptAge: () => void;
   begin: () => void;
   continueTale: () => void;
@@ -50,12 +60,25 @@ type StoryStore = {
   setRoad: (road: RoadSave) => void;
   openSeal: () => void;
   setSeal: (seal: SealSave) => void;
+  openWorlds: () => void;
+  setWorlds: (worlds: WorldsSave) => void;
+  openValues: () => void;
+  acceptValue: (route: ValueRoute) => void;
+  openGlass: () => void;
+  setGlass: (glass: GlassSave) => void;
   touchGate: (id: Exclude<GateTouch, null>) => void;
   welcome: () => void;
   acceptInvite: () => void;
   openNaming: () => void;
   keepName: (id: CallingId) => void;
   setJournal: (open: boolean) => void;
+  openTestament: () => void;
+  setTestament: (id: TestamentChoice) => void;
+  openOrigins: () => void;
+  touchOrigin: (id: string) => void;
+  revealOrigin: (id: string) => void;
+  setHeir: (id: HeirReply) => void;
+  hearVeiled: () => void;
 };
 
 export const useStory = create<StoryStore>()(
@@ -70,8 +93,13 @@ export const useStory = create<StoryStore>()(
       gateTouch: null,
       road: null,
       seal: null,
+      worlds: freshWorlds(),
+      valueRoute: null,
+      glass: null,
       welcomed: false,
       invited: false,
+      testament: null,
+      origins: freshOrigins(),
       acceptAge: () => set({ ageOk: true, screen: "house" }),
       begin: () =>
         set({
@@ -145,12 +173,39 @@ export const useStory = create<StoryStore>()(
       setRoad: (road) => set({ road, screen: "road" }),
       openSeal: () => set({ screen: "seal", seal: get().seal ?? freshSeal() }),
       setSeal: (seal) => set({ seal, screen: "seal" }),
+      openWorlds: () => set({ screen: "worlds", worlds: get().worlds ?? freshWorlds() }),
+      setWorlds: (worlds) => set({ worlds, screen: "worlds" }),
+      openValues: () => set({ screen: "values" }),
+      acceptValue: (route) => set({ valueRoute: route }),
+      openGlass: () => set({ screen: "glass", glass: get().glass ?? freshGlass() }),
+      setGlass: (glass) => set({ glass, screen: "glass" }),
       touchGate: (id) => set({ gateTouch: id }),
       welcome: () => set({ welcomed: true }),
       acceptInvite: () => set({ invited: true, welcomed: true }),
       openNaming: () => set({ screen: "name", journalOpen: false }),
       keepName: (id) => set({ named: id }),
       setJournal: (open) => set({ journalOpen: open }),
+      openTestament: () => set({ screen: "testament" }),
+      setTestament: (id) => set({ testament: id, screen: "testament" }),
+      openOrigins: () => set({ screen: "origins" }),
+      touchOrigin: (id) => {
+        const origins = get().origins ?? freshOrigins();
+        if (origins.opened.includes(id)) return;
+        set({ origins: { ...origins, opened: [...origins.opened, id] } });
+      },
+      revealOrigin: (id) => {
+        const origins = get().origins ?? freshOrigins();
+        if (origins.secrets.includes(id)) return;
+        set({ origins: { ...origins, secrets: [...origins.secrets, id] } });
+      },
+      setHeir: (id) => {
+        const origins = get().origins ?? freshOrigins();
+        set({ origins: { ...origins, heir: id } });
+      },
+      hearVeiled: () => {
+        const origins = get().origins ?? freshOrigins();
+        set({ origins: { ...origins, veiled: true } });
+      },
     }),
     {
       name: "veyloryth-whispers-v1",
@@ -164,8 +219,13 @@ export const useStory = create<StoryStore>()(
         gateTouch: state.gateTouch,
         road: state.road,
         seal: state.seal,
+        worlds: state.worlds,
+        valueRoute: state.valueRoute,
+        glass: state.glass,
         welcomed: state.welcomed,
         invited: state.invited,
+        testament: state.testament,
+        origins: state.origins,
       }),
     },
   ),

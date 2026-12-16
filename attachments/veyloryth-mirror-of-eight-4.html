@@ -1,0 +1,579 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Veyloryth — The Mirror of Eight</title>
+<style>
+  :root {
+    --ink: #0c0c12;
+    --ink-soft: #1a1a24;
+    --gold: #d4af37;
+    --gold-dim: #b8952e;
+    --cream: #f5f0e6;
+    --rose: #c9a0a0;
+    --rose-deep: #a87c7c;
+    --text: #e8e4dc;
+    --text-muted: #a8a39a;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    background: var(--ink);
+    color: var(--text);
+    font-family: Georgia, "Times New Roman", serif;
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 2rem 1rem;
+  }
+  .container {
+    max-width: 680px;
+    width: 100%;
+    background: var(--ink-soft);
+    border: 1px solid rgba(212, 175, 55, 0.25);
+    border-radius: 12px;
+    padding: 2.5rem 2rem;
+    box-shadow: 0 20px 60px rgba(0,0,0,0.4);
+  }
+  h1 {
+    font-size: 1.8rem;
+    font-weight: normal;
+    color: var(--gold);
+    text-align: center;
+    letter-spacing: 0.05em;
+    margin-bottom: 0.3rem;
+  }
+  .subtitle {
+    text-align: center;
+    color: var(--rose);
+    font-style: italic;
+    margin-bottom: 2rem;
+    font-size: 0.95rem;
+  }
+  .progress {
+    height: 3px;
+    background: rgba(212, 175, 55, 0.15);
+    border-radius: 2px;
+    margin-bottom: 1.8rem;
+    overflow: hidden;
+  }
+  .progress-bar {
+    height: 100%;
+    background: linear-gradient(90deg, var(--gold), var(--rose));
+    width: 0%;
+    transition: width 0.4s ease;
+  }
+  .question-num {
+    color: var(--text-muted);
+    font-size: 0.85rem;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    margin-bottom: 0.6rem;
+  }
+  .question-text {
+    font-size: 1.25rem;
+    line-height: 1.5;
+    margin-bottom: 1.6rem;
+    color: var(--cream);
+  }
+  .options {
+    display: flex;
+    flex-direction: column;
+    gap: 0.7rem;
+  }
+  .option {
+    background: transparent;
+    border: 1px solid rgba(212, 175, 55, 0.3);
+    color: var(--text);
+    padding: 1rem 1.2rem;
+    border-radius: 8px;
+    cursor: pointer;
+    text-align: left;
+    font-family: inherit;
+    font-size: 1rem;
+    line-height: 1.4;
+    transition: all 0.2s ease;
+  }
+  .option:hover {
+    border-color: var(--gold);
+    background: rgba(212, 175, 55, 0.08);
+  }
+  .option.selected {
+    border-color: var(--gold);
+    background: rgba(212, 175, 55, 0.15);
+    color: var(--cream);
+  }
+  .nav {
+    display: flex;
+    justify-content: space-between;
+    margin-top: 2rem;
+    gap: 1rem;
+  }
+  button.primary, button.secondary {
+    padding: 0.8rem 1.6rem;
+    border-radius: 6px;
+    font-family: inherit;
+    font-size: 0.95rem;
+    cursor: pointer;
+    transition: all 0.2s;
+  }
+  button.primary {
+    background: var(--gold);
+    color: var(--ink);
+    border: none;
+    font-weight: 600;
+  }
+  button.primary:hover { background: var(--gold-dim); }
+  button.primary:disabled {
+    opacity: 0.4;
+    cursor: not-allowed;
+  }
+  button.secondary {
+    background: transparent;
+    color: var(--text-muted);
+    border: 1px solid rgba(168, 163, 154, 0.3);
+  }
+  button.secondary:hover { border-color: var(--text-muted); color: var(--text); }
+  .result {
+    text-align: center;
+  }
+  .result h2 {
+    color: var(--gold);
+    font-size: 1.6rem;
+    font-weight: normal;
+    margin-bottom: 0.4rem;
+  }
+  .fantasy-name {
+    color: var(--rose);
+    font-style: italic;
+    font-size: 1.1rem;
+    margin-bottom: 1.2rem;
+  }
+  .oracle {
+    font-size: 1.15rem;
+    line-height: 1.6;
+    color: var(--cream);
+    margin: 1.5rem 0;
+    padding: 1.2rem;
+    border-left: 2px solid var(--gold);
+    text-align: left;
+    font-style: italic;
+  }
+  .promise {
+    color: var(--text-muted);
+    margin-bottom: 2rem;
+    line-height: 1.5;
+  }
+  .actions {
+    display: flex;
+    flex-direction: column;
+    gap: 0.8rem;
+    margin-top: 1.5rem;
+  }
+  .hidden { display: none; }
+  .export-note {
+    font-size: 0.85rem;
+    color: var(--text-muted);
+    margin-top: 1.5rem;
+    text-align: center;
+  }
+  .all-paths {
+    margin-top: 1.5rem;
+    text-align: left;
+  }
+  .path-item {
+    padding: 0.7rem 0;
+    border-bottom: 1px solid rgba(212, 175, 55, 0.1);
+    cursor: pointer;
+    transition: color 0.2s;
+  }
+  .path-item:hover { color: var(--gold); }
+  .path-item strong { color: var(--rose); }
+</style>
+</head>
+<body>
+<div class="container">
+  <div id="intro">
+    <h1>The Mirror of Eight</h1>
+    <p class="subtitle">Eight reflections await. None can tell you who you must become.</p>
+    <p style="text-align:center; color:var(--text-muted); margin-bottom:2rem; line-height:1.5;">
+      Sixteen quiet questions. Your answers shape the stories that find you.<br>
+      Nothing is diagnosed. Everything is offered.
+    </p>
+    <div style="text-align:center;">
+      <button class="primary" onclick="startQuiz()">Step into the mirror</button>
+    </div>
+  </div>
+
+  <div id="quiz" class="hidden">
+    <div class="progress"><div class="progress-bar" id="progress"></div></div>
+    <div class="question-num" id="qnum"></div>
+    <div class="question-text" id="qtext"></div>
+    <div class="options" id="options"></div>
+    <div class="nav">
+      <button class="secondary" id="backBtn" onclick="prevQuestion()">Back</button>
+      <button class="primary" id="nextBtn" onclick="nextQuestion()" disabled>Continue</button>
+    </div>
+  </div>
+
+  <div id="result" class="hidden">
+    <div class="result">
+      <h2 id="resultTitle">The Mirror Speaks</h2>
+      <div class="fantasy-name" id="fantasyName"></div>
+      <div class="oracle" id="oracle"></div>
+      <div class="promise" id="promise"></div>
+      <div class="actions">
+        <button class="primary" onclick="acceptPath()">Accept this path</button>
+        <button class="secondary" onclick="showAllPaths()">Choose another reflection</button>
+        <button class="secondary" onclick="restart()">Begin again</button>
+      </div>
+      <div id="allPaths" class="all-paths hidden"></div>
+      <div class="export-note" id="exportNote"></div>
+    </div>
+  </div>
+</div>
+
+<script>
+const archetypes = {
+  betrayed: {
+    original: "The Betrayed",
+    fantasy: "The Oathscarred",
+    promise: "Justice and trustworthy alliances",
+    oracle: "A promise is not a chain. You may decide what justice looks like."
+  },
+  silent: {
+    original: "The Silent",
+    fantasy: "The Hushborn",
+    promise: "A voice that changes the outcome",
+    oracle: "Your words can change this story, if you wish to share them."
+  },
+  angry: {
+    original: "The Angry",
+    fantasy: "The Emberveined",
+    promise: "Strength, discipline, and meaningful control",
+    oracle: "The next move belongs to you."
+  },
+  dreamless: {
+    original: "The Dreamless",
+    fantasy: "The Tomorrowless",
+    promise: "Discovery, inspiration, and renewed possibility",
+    oracle: "There is more than one future here. You may explore them."
+  },
+  hated: {
+    original: "The Hated",
+    fantasy: "The Thorncrowned",
+    promise: "Respect and acceptance without conditions",
+    oracle: "You do not need to earn basic respect in this house."
+  },
+  broken: {
+    original: "The Broken",
+    fantasy: "The Fracturebound",
+    promise: "Rebuilding, patience, and second beginnings",
+    oracle: "You may begin again, or simply rest here."
+  },
+  forgotten: {
+    original: "The Forgotten",
+    fantasy: "The Unremembered",
+    promise: "Recognition and meaningful contributions",
+    oracle: "Your contribution has a place here, if you want it recorded."
+  },
+  lost: {
+    original: "The Lost",
+    fantasy: "The Compassless",
+    promise: "Exploration and self-chosen paths",
+    oracle: "I can show you the roads. The direction is yours."
+  }
+};
+
+const questions = [
+  {
+    text: "A sealed vault opens for one night. You may take only one object. Which do you examine first?",
+    options: [
+      { text: "A ledger of promises written in disappearing ink.", key: "betrayed" },
+      { text: "A quill that writes in any language.", key: "silent" },
+      { text: "A gauntlet that moves heavy stone.", key: "angry" },
+      { text: "A seed that blooms in winter.", key: "dreamless" }
+    ]
+  },
+  {
+    text: "A theatre has been silent for a century. You have one evening to bring it to life. What do you do?",
+    options: [
+      { text: "Invite the audience to tell their own stories.", key: "forgotten" },
+      { text: "Stage a play nobody has imagined before.", key: "dreamless" },
+      { text: "Open the doors to everyone without question.", key: "hated" },
+      { text: "Dedicate the performance to the unseen stagehands.", key: "forgotten" }
+    ]
+  },
+  {
+    text: "Four doors open onto equally safe adventures. Which do you enter?",
+    options: [
+      { text: "A training arena with tools to master.", key: "angry" },
+      { text: "A laboratory where a new invention awaits.", key: "dreamless" },
+      { text: "A masked ball that welcomes every kind of guest.", key: "hated" },
+      { text: "A hall where past adventurers' deeds are remembered.", key: "forgotten" }
+    ]
+  },
+  {
+    text: "You find a letter addressed to you that was never sent. What do you do with it?",
+    options: [
+      { text: "Open it and decide whether the writer kept their word.", key: "betrayed" },
+      { text: "Leave it sealed. Some things are better unspoken.", key: "silent" },
+      { text: "Burn it so no one else can use it against anyone.", key: "angry" },
+      { text: "Rewrite the ending and send it back.", key: "broken" }
+    ]
+  },
+  {
+    text: "A garden has gone to thorns. The owner asks for help. You...",
+    options: [
+      { text: "Clear a single path so something can still grow.", key: "broken" },
+      { text: "Ask what the garden used to be before deciding.", key: "lost" },
+      { text: "Plant something new that does not care about the old soil.", key: "dreamless" },
+      { text: "Refuse to enter until the owner treats the land with care.", key: "hated" }
+    ]
+  },
+  {
+    text: "In a crowded room, someone speaks over you. You...",
+    options: [
+      { text: "Wait, then speak so the room must stop to hear.", key: "silent" },
+      { text: "Continue as if they had not interrupted.", key: "angry" },
+      { text: "Leave the room. Your presence was not required.", key: "hated" },
+      { text: "Find the person who was also ignored and stand with them.", key: "forgotten" }
+    ]
+  },
+  {
+    text: "You are given a map with one road missing. What do you do?",
+    options: [
+      { text: "Walk until you find where the road should have been.", key: "lost" },
+      { text: "Draw the missing road yourself.", key: "angry" },
+      { text: "Ask the people who live there what they call that path.", key: "forgotten" },
+      { text: "Travel without the map at all.", key: "lost" }
+    ]
+  },
+  {
+    text: "A promise was broken, but the breaker is now in need. You...",
+    options: [
+      { text: "Help them, then name what was owed.", key: "betrayed" },
+      { text: "Help them without speaking of the past.", key: "silent" },
+      { text: "Offer help only if they accept the consequences.", key: "angry" },
+      { text: "Decide the old promise no longer binds either of you.", key: "broken" }
+    ]
+  },
+  {
+    text: "You discover a room full of unfinished stories. You...",
+    options: [
+      { text: "Choose one and finish it as you wish.", key: "dreamless" },
+      { text: "Leave a note so the original writer can return.", key: "forgotten" },
+      { text: "Begin a new story on the blankest page.", key: "lost" },
+      { text: "Repair the binding of the oldest book.", key: "broken" }
+    ]
+  },
+  {
+    text: "Someone calls you by a name you no longer use. You...",
+    options: [
+      { text: "Correct them, once, clearly.", key: "silent" },
+      { text: "Answer to it if it costs nothing.", key: "hated" },
+      { text: "Ask why they still use it.", key: "betrayed" },
+      { text: "Give them a new name to use instead.", key: "dreamless" }
+    ]
+  },
+  {
+    text: "A storm has washed away the only bridge. The others wait for someone to decide. You...",
+    options: [
+      { text: "Begin building with what remains.", key: "angry" },
+      { text: "Look for another way around.", key: "lost" },
+      { text: "Ask who has crossed before and how.", key: "forgotten" },
+      { text: "Suggest everyone rest until the water falls.", key: "broken" }
+    ]
+  },
+  {
+    text: "You are offered a crown that remembers every ruler who wore it. You...",
+    options: [
+      { text: "Wear it only long enough to settle one injustice.", key: "betrayed" },
+      { text: "Refuse it. Power should not need a face.", key: "silent" },
+      { text: "Ask what the crown cost the last person who held it.", key: "hated" },
+      { text: "Place it on the ground and see who picks it up.", key: "lost" }
+    ]
+  },
+  {
+    text: "A child asks you what you are. You answer...",
+    options: [
+      { text: "With the truest name you have.", key: "silent" },
+      { text: "With a story instead of a title.", key: "dreamless" },
+      { text: "That you are still deciding.", key: "lost" },
+      { text: "That names matter less than what you do next.", key: "angry" }
+    ]
+  },
+  {
+    text: "You find your own reflection speaking first. It says...",
+    options: [
+      { text: "“You kept the promises they broke.”", key: "betrayed" },
+      { text: "“You have not yet said what you need to say.”", key: "silent" },
+      { text: "“You are allowed to want more than survival.”", key: "broken" },
+      { text: "“No one here will pretend you do not exist.”", key: "forgotten" }
+    ]
+  },
+  {
+    text: "At the end of a long road, three gifts are offered. You take...",
+    options: [
+      { text: "The key to a door that has never been opened.", key: "dreamless" },
+      { text: "The names of those who walked this road before you.", key: "forgotten" },
+      { text: "A quiet place where nothing is asked of you.", key: "hated" },
+      { text: "The chance to turn around and choose again.", key: "broken" }
+    ]
+  },
+  {
+    text: "The mirror asks one final question: what do you want the story to remember about you?",
+    options: [
+      { text: "That I kept my word when it cost me.", key: "betrayed" },
+      { text: "That I spoke when silence would have been easier.", key: "silent" },
+      { text: "That I protected what mattered.", key: "angry" },
+      { text: "That I found my own way.", key: "lost" }
+    ]
+  }
+];
+
+let current = 0;
+let answers = new Array(questions.length).fill(null);
+let scores = {};
+
+function startQuiz() {
+  document.getElementById("intro").classList.add("hidden");
+  document.getElementById("quiz").classList.remove("hidden");
+  current = 0;
+  answers = new Array(questions.length).fill(null);
+  Object.keys(archetypes).forEach(k => scores[k] = 0);
+  renderQuestion();
+}
+
+function renderQuestion() {
+  const q = questions[current];
+  document.getElementById("qnum").textContent = `Question ${current + 1} of ${questions.length}`;
+  document.getElementById("qtext").textContent = q.text;
+  document.getElementById("progress").style.width = `${((current) / questions.length) * 100}%`;
+
+  const opts = document.getElementById("options");
+  opts.innerHTML = "";
+  q.options.forEach((opt, i) => {
+    const btn = document.createElement("button");
+    btn.className = "option" + (answers[current] === i ? " selected" : "");
+    btn.textContent = opt.text;
+    btn.onclick = () => selectOption(i);
+    opts.appendChild(btn);
+  });
+
+  document.getElementById("backBtn").style.visibility = current === 0 ? "hidden" : "visible";
+  document.getElementById("nextBtn").disabled = answers[current] === null;
+  document.getElementById("nextBtn").textContent = current === questions.length - 1 ? "See the reflection" : "Continue";
+}
+
+function selectOption(index) {
+  answers[current] = index;
+  renderQuestion();
+}
+
+function nextQuestion() {
+  if (answers[current] === null) return;
+  if (current < questions.length - 1) {
+    current++;
+    renderQuestion();
+  } else {
+    calculateResult();
+  }
+}
+
+function prevQuestion() {
+  if (current > 0) {
+    current--;
+    renderQuestion();
+  }
+}
+
+function calculateResult() {
+  Object.keys(archetypes).forEach(k => scores[k] = 0);
+  answers.forEach((ans, qi) => {
+    if (ans !== null) {
+      const key = questions[qi].options[ans].key;
+      scores[key] = (scores[key] || 0) + 1;
+    }
+  });
+
+  let max = 0;
+  let winners = [];
+  Object.entries(scores).forEach(([k, v]) => {
+    if (v > max) {
+      max = v;
+      winners = [k];
+    } else if (v === max && v > 0) {
+      winners.push(k);
+    }
+  });
+
+  const chosen = winners[Math.floor(Math.random() * winners.length)];
+  showResult(chosen, winners);
+}
+
+function showResult(key, allWinners) {
+  document.getElementById("quiz").classList.add("hidden");
+  document.getElementById("result").classList.remove("hidden");
+  document.getElementById("progress").style.width = "100%";
+
+  const a = archetypes[key];
+  document.getElementById("fantasyName").textContent = a.fantasy;
+  document.getElementById("oracle").textContent = `“${a.oracle}”`;
+  document.getElementById("promise").textContent = a.promise;
+
+  const note = document.getElementById("exportNote");
+  note.textContent = "Only your final chosen path will be remembered. Individual answers are never stored.";
+
+  window.currentResult = { key, fantasy: a.fantasy, original: a.original, promise: a.promise };
+  window.tied = allWinners.length > 1;
+}
+
+function acceptPath() {
+  const data = {
+    chosenPath: window.currentResult.key,
+    fantasyName: window.currentResult.fantasy,
+    originalName: window.currentResult.original,
+    promise: window.currentResult.promise,
+    timestamp: new Date().toISOString()
+  };
+  const blob = new Blob([JSON.stringify(data, null, 2)], { type: "application/json" });
+  const url = URL.createObjectURL(blob);
+  const a = document.createElement("a");
+  a.href = url;
+  a.download = "veyloryth-mirror-choice.json";
+  a.click();
+  URL.revokeObjectURL(url);
+
+  document.getElementById("exportNote").textContent = "Path accepted. The story will remember only this choice.";
+  document.querySelector(".actions").innerHTML = `<p style="color:var(--gold);">The mirror closes. Your path is set.</p>`;
+}
+
+function showAllPaths() {
+  const container = document.getElementById("allPaths");
+  container.classList.remove("hidden");
+  container.innerHTML = "<p style='margin-bottom:1rem; color:var(--text-muted);'>Choose any reflection:</p>";
+  Object.entries(archetypes).forEach(([key, a]) => {
+    const div = document.createElement("div");
+    div.className = "path-item";
+    div.innerHTML = `<strong>${a.fantasy}</strong> — ${a.promise}`;
+    div.onclick = () => {
+      window.currentResult = { key, fantasy: a.fantasy, original: a.original, promise: a.promise };
+      document.getElementById("fantasyName").textContent = a.fantasy;
+      document.getElementById("oracle").textContent = `“${a.oracle}”`;
+      document.getElementById("promise").textContent = a.promise;
+      container.classList.add("hidden");
+    };
+    container.appendChild(div);
+  });
+}
+
+function restart() {
+  document.getElementById("result").classList.add("hidden");
+  document.getElementById("intro").classList.remove("hidden");
+  document.getElementById("allPaths").classList.add("hidden");
+}
+</script>
+</body>
+</html>

@@ -11,6 +11,7 @@ export type RiteKey =
 export type RiteFace = {
   key: RiteKey;
   original: string;
+  neutral: string;
   fantasy: string;
   promise: string;
   oracle: string;
@@ -20,6 +21,7 @@ export const RITE: Record<RiteKey, RiteFace> = {
   betrayed: {
     key: "betrayed",
     original: "The Betrayed",
+    neutral: "Path of Accountability",
     fantasy: "The Oathscarred",
     promise: "Justice and trustworthy alliances",
     oracle: "A promise is not a chain. You may decide what justice looks like.",
@@ -27,6 +29,7 @@ export const RITE: Record<RiteKey, RiteFace> = {
   silent: {
     key: "silent",
     original: "The Silent",
+    neutral: "Path of Expression",
     fantasy: "The Hushborn",
     promise: "A voice that changes the outcome",
     oracle: "Your words can change this story, if you wish to share them.",
@@ -34,6 +37,7 @@ export const RITE: Record<RiteKey, RiteFace> = {
   angry: {
     key: "angry",
     original: "The Angry",
+    neutral: "Path of Discipline",
     fantasy: "The Emberveined",
     promise: "Strength, discipline, and meaningful control",
     oracle: "The next move belongs to you.",
@@ -41,6 +45,7 @@ export const RITE: Record<RiteKey, RiteFace> = {
   dreamless: {
     key: "dreamless",
     original: "The Dreamless",
+    neutral: "Path of Possibility",
     fantasy: "The Tomorrowless",
     promise: "Discovery, inspiration, and renewed possibility",
     oracle: "There is more than one future here. You may explore them.",
@@ -48,6 +53,7 @@ export const RITE: Record<RiteKey, RiteFace> = {
   hated: {
     key: "hated",
     original: "The Hated",
+    neutral: "Path of Regard",
     fantasy: "The Thorncrowned",
     promise: "Respect and acceptance without conditions",
     oracle: "You do not need to earn basic respect in this house.",
@@ -55,6 +61,7 @@ export const RITE: Record<RiteKey, RiteFace> = {
   broken: {
     key: "broken",
     original: "The Broken",
+    neutral: "Path of Repair",
     fantasy: "The Fracturebound",
     promise: "Rebuilding, patience, and second beginnings",
     oracle: "You may begin again, or simply rest here.",
@@ -62,6 +69,7 @@ export const RITE: Record<RiteKey, RiteFace> = {
   forgotten: {
     key: "forgotten",
     original: "The Forgotten",
+    neutral: "Path of Record",
     fantasy: "The Unremembered",
     promise: "Recognition and meaningful contributions",
     oracle: "Your contribution has a place here, if you want it recorded.",
@@ -69,6 +77,7 @@ export const RITE: Record<RiteKey, RiteFace> = {
   lost: {
     key: "lost",
     original: "The Lost",
+    neutral: "Path of Direction",
     fantasy: "The Compassless",
     promise: "Exploration and self-chosen paths",
     oracle: "I can show you the roads. The direction is yours.",
@@ -229,11 +238,15 @@ export const RITE_QUESTIONS: RiteQuestion[] = [
   },
 ];
 
+export type RiteWeight = "harder" | "light" | "open";
+
 export type RiteRoute = {
   chosenPath: RiteKey;
   fantasyName: string;
+  neutralName: string;
   originalName: string;
   promise: string;
+  weight: RiteWeight;
 };
 
 export function scoreRite(picks: number[]): { faces: RiteFace[]; tied: boolean } {
@@ -256,12 +269,14 @@ export function scoreRite(picks: number[]): { faces: RiteFace[]; tied: boolean }
   return { faces: winners.map((key) => RITE[key]), tied: winners.length > 1 };
 }
 
-export function routeOf(face: RiteFace): RiteRoute {
+export function routeOf(face: RiteFace, weight: RiteWeight = "open"): RiteRoute {
   return {
     chosenPath: face.key,
     fantasyName: face.fantasy,
+    neutralName: face.neutral,
     originalName: face.original,
     promise: face.promise,
+    weight,
   };
 }
 

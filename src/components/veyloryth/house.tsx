@@ -1,5 +1,6 @@
 import { Link } from "@tanstack/react-router";
 import { publicUrl } from "@/lib/story/media";
+import { COURT } from "@/lib/story/court";
 import type { Mark } from "@/lib/unwritten/vanishing";
 import type { MirrorPath } from "@/lib/story/store";
 import { DoorFilm } from "./door-film";
@@ -37,6 +38,15 @@ export function House({
   onMirror,
   onRoad,
   onSeal,
+  worldsKept,
+  onWorlds,
+  valueNote,
+  onValues,
+  glassNote,
+  onGlass,
+  testamentNote,
+  onTestament,
+  onOrigins,
 }: {
   mirror: MirrorPath;
   gateTouch: "key" | "rose" | "moon" | null;
@@ -48,10 +58,19 @@ export function House({
   onMirror: () => void;
   onRoad: () => void;
   onSeal: () => void;
+  worldsKept: number;
+  onWorlds: () => void;
+  valueNote: string | null;
+  onValues: () => void;
+  glassNote: string | null;
+  onGlass: () => void;
+  testamentNote: string | null;
+  onTestament: () => void;
+  onOrigins: () => void;
 }) {
   const mirrorLine =
     mirror && typeof mirror === "object"
-      ? `The Mirror is holding one name you accepted: ${mirror.fantasyName}. ${mirror.promise}. It is a path, not a verdict.`
+      ? `The Mirror is holding one name you accepted: ${mirror.fantasyName}. ${mirror.promise}.${mirror.weight === "harder" ? " The story will lean harder." : mirror.weight === "light" ? " The story will keep it light." : ""} It is a path, not a verdict.`
       : mirror === "emberveined"
         ? "The Mirror is holding one name you accepted: The Emberveined. It is a path, not a verdict."
         : mirror === "unwritten"
@@ -72,7 +91,80 @@ export function House({
         <p className="mt-4 text-center text-xl italic text-cream/80">
           A scene is already playing. Choose a night. You do not have to touch the gate first.
         </p>
+        <div className="mt-6 flex gap-3 overflow-x-auto pb-2">
+          {COURT.map((person) => (
+            <figure key={person.id} className="w-36 shrink-0 border border-gold/30">
+              <img
+                src={publicUrl(person.src)}
+                alt=""
+                className="aspect-[3/4] w-full object-cover object-top"
+              />
+              <figcaption className="px-2 py-2">
+                <span className="block font-display text-xs tracking-wide text-cream">{person.name}</span>
+                <span className="mt-1 block text-sm italic leading-snug text-cream/65">{person.line}</span>
+              </figcaption>
+            </figure>
+          ))}
+        </div>
         <DoorFilm id="garden" autoPlay />
+
+        <button
+          type="button"
+          onClick={onTestament}
+          className="mt-6 w-full border border-gold bg-rose/30 px-4 py-4 text-left"
+        >
+          <img
+            src={publicUrl("/brand/living-door.gif")}
+            alt=""
+            className="mb-3 block h-40 w-full object-cover"
+          />
+          <span className="font-display text-xs tracking-widest text-gold">THE MAIN NIGHT</span>
+          <span className="mt-1 block text-2xl text-cream">The Other Testament</span>
+          <span className="mt-1 block text-lg italic text-cream/70">
+            {testamentNote ??
+              "In this house, the one called God and the one called Lucifer are lovers. The other telling made them enemies."}
+          </span>
+        </button>
+
+        <button
+          type="button"
+          onClick={onOrigins}
+          className="mt-6 w-full border border-gold/50 px-4 py-4 text-left"
+        >
+          <span className="font-display text-xs tracking-widest text-gold">THE FACES</span>
+          <span className="mt-1 block text-2xl text-cream">Twelve, and one sealed</span>
+          <span className="mt-1 block text-lg italic text-cream/70">
+            Proposed records. Gifts, curses, and one secret each. The Golden Heir is the first who answers.
+            The thirteenth stays shut until you have opened three.
+          </span>
+        </button>
+
+        <button
+          type="button"
+          onClick={onGlass}
+          className="mt-6 w-full border border-gold bg-rose/30 px-4 py-4 text-left transition-transform duration-150 ease-out active:scale-[0.96]"
+        >
+          <span className="font-display text-xs tracking-widest text-gold">LOOK · THE SILVER KEY</span>
+          <span className="mt-1 block text-2xl text-cream">Beneath the Glass</span>
+          <span className="mt-1 block text-lg italic text-cream/70">
+            {glassNote ??
+              "A room you can search. Look at the key twice, then take it, leave a breath, or refuse it with your palm."}
+          </span>
+        </button>
+
+        <button
+          type="button"
+          onClick={onWorlds}
+          className="mt-6 w-full border border-gold bg-rose/30 px-4 py-4 text-left transition-transform duration-150 ease-out active:scale-[0.96]"
+        >
+          <span className="font-display text-xs tracking-widest text-gold">THE THRESHOLD · OPEN</span>
+          <span className="mt-1 block text-2xl text-cream">Five story worlds</span>
+          <span className="mt-1 block text-lg italic text-cream/70">
+            {worldsKept > 0
+              ? `${worldsKept === 1 ? "One door" : `${worldsKept} doors`} already remember what you did.`
+              : "The First Beloved. Ten Little Creators. The Tumor Remembers. Demons and Saints. The Better Life."}
+          </span>
+        </button>
 
         <div className="mt-6 flex flex-col gap-2">
           {GATE.map((item) => (
@@ -142,6 +234,18 @@ export function House({
                 <span className="mt-1 block text-2xl text-cream">The Obsidian Mirror</span>
                 <span className="mt-1 block text-lg italic text-cream/70">
                   Sixteen questions. Accept a path, choose another reflection, or begin again. Answers are not stored.
+                </span>
+              </button>
+              <button
+                type="button"
+                onClick={onValues}
+                className="w-full border border-gold/30 px-4 py-4 text-left transition-transform duration-150 ease-out active:scale-[0.96]"
+              >
+                <span className="font-display text-xs tracking-widest text-gold">OPTIONAL</span>
+                <span className="mt-1 block text-2xl text-cream">The Eight Doors</span>
+                <span className="mt-1 block text-lg italic text-cream/70">
+                  {valueNote ??
+                    "Eight questions, then a trial. Accept a path or begin again. Answers are not stored."}
                 </span>
               </button>
             </div>
