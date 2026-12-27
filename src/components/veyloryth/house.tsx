@@ -47,6 +47,7 @@ export function House({
   testamentNote,
   onTestament,
   onOrigins,
+  onElyrven,
 }: {
   mirror: MirrorPath;
   gateTouch: "key" | "rose" | "moon" | null;
@@ -67,6 +68,7 @@ export function House({
   testamentNote: string | null;
   onTestament: () => void;
   onOrigins: () => void;
+  onElyrven: () => void;
 }) {
   const mirrorLine =
     mirror && typeof mirror === "object"
@@ -91,6 +93,18 @@ export function House({
         <p className="mt-4 text-center text-xl italic text-cream/80">
           A scene is already playing. Choose a night. You do not have to touch the gate first.
         </p>
+        <button
+          type="button"
+          onClick={onElyrven}
+          className="mt-6 w-full border border-gold bg-rose/20 px-4 py-4 text-left"
+        >
+          <span className="font-display text-xs tracking-widest text-gold">BETWEEN THE NIGHTS</span>
+          <span className="mt-1 block text-2xl text-cream">Elyrven</span>
+          <span className="mt-1 block text-lg italic text-cream/70">
+            The keeper of unfinished stories. He remembers what you chose in this house, and nothing about your life
+            outside it.
+          </span>
+        </button>
         <div className="mt-6 flex gap-3 overflow-x-auto pb-2">
           {COURT.map((person) => (
             <figure key={person.id} className="w-36 shrink-0 border border-gold/30">

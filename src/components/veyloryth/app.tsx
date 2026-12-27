@@ -22,8 +22,10 @@ import { VALUE_ARCHETYPES } from "@/lib/story/value-mirror";
 import { Worlds } from "./worlds";
 import { Testament } from "./testament";
 import { Origins } from "./origins";
+import { Elyrven } from "./elyrven";
 import { freshWorlds } from "@/lib/story/worlds";
 import { freshOrigins } from "@/lib/story/origins";
+import { elyrEchoes, freshElyr } from "@/lib/story/elyrven";
 
 const DIARY = new Set(["chronicle", "gulf", "paradise", "trench", "margin"]);
 
@@ -88,6 +90,12 @@ export function StoryApp() {
   const revealOrigin = useStory((state) => state.revealOrigin);
   const setHeir = useStory((state) => state.setHeir);
   const hearVeiled = useStory((state) => state.hearVeiled);
+  const elyr = useStory((state) => state.elyr);
+  const openElyrven = useStory((state) => state.openElyrven);
+  const meetElyrven = useStory((state) => state.meetElyrven);
+  const renameElyrven = useStory((state) => state.renameElyrven);
+  const hearElyrCreator = useStory((state) => state.hearElyrCreator);
+  const hearElyrOwn = useStory((state) => state.hearElyrOwn);
   const passageId = save?.passageId;
   const lily = save?.flags.lily;
 
@@ -134,6 +142,34 @@ export function StoryApp() {
     );
   }
 
+  if (screen === "elyrven") {
+    const memory = elyr ?? freshElyr();
+    const mirrorName = mirror && typeof mirror === "object" ? mirror.fantasyName : null;
+    return (
+      <>
+        <VoiceBar />
+        <div className="pt-14">
+          <Elyrven
+            memory={memory}
+            echoes={elyrEchoes({
+              testament,
+              heir: origins?.heir ?? null,
+              opened: origins?.opened.length ?? 0,
+              veiled: Boolean(origins?.veiled),
+              nightStarted: Boolean(save),
+              mirrorName,
+            })}
+            onMeet={meetElyrven}
+            onRename={renameElyrven}
+            onCreator={hearElyrCreator}
+            onOwn={hearElyrOwn}
+            onHouse={toHouse}
+          />
+        </div>
+      </>
+    );
+  }
+
   if (screen === "house") {
     return (
       <>
@@ -171,6 +207,7 @@ export function StoryApp() {
             }
             onTestament={openTestament}
             onOrigins={openOrigins}
+            onElyrven={openElyrven}
           />
         </div>
       </>

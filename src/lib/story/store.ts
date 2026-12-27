@@ -11,8 +11,9 @@ import { freshWorlds, type WorldsSave } from "./worlds";
 import type { ValueRoute } from "./value-mirror";
 import { freshGlass, type GlassSave } from "./glass";
 import { freshOrigins, type HeirReply, type OriginMemory } from "./origins";
+import { freshElyr, type ElyrMemory } from "./elyrven";
 
-type Screen = "gate" | "house" | "cover" | "read" | "end" | "name" | "mirror" | "road" | "seal" | "worlds" | "values" | "glass" | "testament" | "origins";
+type Screen = "gate" | "house" | "cover" | "read" | "end" | "name" | "mirror" | "road" | "seal" | "worlds" | "values" | "glass" | "testament" | "origins" | "elyrven";
 export type TestamentChoice = "walk" | "margin" | "glass";
 export type MirrorPath = RiteRoute | "emberveined" | "unwritten" | null;
 export type GateTouch = "key" | "rose" | "moon" | null;
@@ -42,6 +43,7 @@ type StoryStore = {
   invited: boolean;
   testament: TestamentChoice | null;
   origins: OriginMemory;
+  elyr: ElyrMemory;
   acceptAge: () => void;
   begin: () => void;
   continueTale: () => void;
@@ -79,6 +81,11 @@ type StoryStore = {
   revealOrigin: (id: string) => void;
   setHeir: (id: HeirReply) => void;
   hearVeiled: () => void;
+  openElyrven: () => void;
+  meetElyrven: (call: string | null) => void;
+  renameElyrven: (call: string | null) => void;
+  hearElyrCreator: () => void;
+  hearElyrOwn: () => void;
 };
 
 export const useStory = create<StoryStore>()(
@@ -100,7 +107,8 @@ export const useStory = create<StoryStore>()(
       invited: false,
       testament: null,
       origins: freshOrigins(),
-      acceptAge: () => set({ ageOk: true, screen: "house" }),
+      elyr: freshElyr(),
+      acceptAge: () => set({ ageOk: true, screen: get().elyr?.met ? "house" : "elyrven" }),
       begin: () =>
         set({
           screen: "read",
@@ -206,6 +214,23 @@ export const useStory = create<StoryStore>()(
         const origins = get().origins ?? freshOrigins();
         set({ origins: { ...origins, veiled: true } });
       },
+      openElyrven: () => set({ screen: "elyrven" }),
+      meetElyrven: (call) => {
+        const elyr = get().elyr ?? freshElyr();
+        set({ elyr: { ...elyr, met: true, call }, screen: "house" });
+      },
+      renameElyrven: (call) => {
+        const elyr = get().elyr ?? freshElyr();
+        set({ elyr: { ...elyr, met: true, call } });
+      },
+      hearElyrCreator: () => {
+        const elyr = get().elyr ?? freshElyr();
+        set({ elyr: { ...elyr, heardCreator: true } });
+      },
+      hearElyrOwn: () => {
+        const elyr = get().elyr ?? freshElyr();
+        set({ elyr: { ...elyr, heardOwn: true } });
+      },
     }),
     {
       name: "veyloryth-whispers-v1",
@@ -226,6 +251,7 @@ export const useStory = create<StoryStore>()(
         invited: state.invited,
         testament: state.testament,
         origins: state.origins,
+        elyr: state.elyr,
       }),
     },
   ),
